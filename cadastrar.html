@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastrar - Boas e Limpas</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0d021a;color:white;padding:20px}
+  .caixa{max-width:500px;margin:20px auto;background:#1a0533;padding:25px;border-radius:15px}
+  h1{text-align:center;color:#c84dff}
+  p{text-align:center;color:#ccc;margin:10px 0 20px;font-size:14px}
+  label{display:block;margin-top:15px;font-weight:bold;font-size:14px}
+  input,select,textarea{width:100%;padding:12px;margin-top:5px;border-radius:10px;border:none;outline:none;font-size:15px}
+  button{width:100%;padding:15px;margin-top:20px;background:#a100ff;color:white;border:none;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer}
+  a{display:block;text-align:center;margin-top:15px;color:#ccc;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="caixa">
+  <h1>Cadastrar como Modelo</h1>
+  <p>Preenche tudo. Os teus dados vão direto para o WhatsApp da Agência Boas e Limpas.</p>
+
+  <label>Nome Completo *</label>
+  <input type="text" id="nome" placeholder="Ex: Maria Santos">
+
+  <label>Idade *</label>
+  <input type="number" id="idade" placeholder="Ex: 22">
+
+  <label>Cidade *</label>
+  <input type="text" id="cidade" placeholder="Ex: Maputo / Matola">
+
+  <label>Telefone / WhatsApp *</label>
+  <input type="text" id="telefone" placeholder="Ex: 84 000 0000">
+
+  <label>Tipo de Trabalho</label>
+  <select id="tipo">
+    <option>Fotografia</option>
+    <option>Publicidade / Vídeo</option>
+    <option>Eventos</option>
+    <option>Passarela</option>
+  </select>
+
+  <label>Fala um pouco sobre ti</label>
+  <textarea id="sobre" rows="3" placeholder="Altura, experiência, etc."></textarea>
+
+  <button onclick="enviar()">Enviar Cadastro no WhatsApp →</button>
+  <a href="index.html">← Voltar ao site</a>
+</div>
+
+<script>
+function enviar(){
+  var nome = document.getElementById('nome').value;
+  var idade = document.getElementById('idade').value;
+  var cidade = document.getElementById('cidade').value;
+  var telefone = document.getElementById('telefone').value;
+  var tipo = document.getElementById('tipo').value;
+  var sobre = document.getElementById('sobre').value;
+
+  if(nome=="" || idade=="" || cidade=="" || telefone==""){
+    alert("Por favor, preenche Nome, Idade, Cidade e Telefone");
+    return;
+  }
+
+  var mensagem = "Olá Agência Boas e Limpas! Quero cadastrar-me como modelo:%0A%0A" +
+  "Nome: " + nome + "%0A" +
+  "Idade: " + idade + "%0A" +
+  "Cidade: " + cidade + "%0A" +
+  "Telefone: " + telefone + "%0A" +
+  "Tipo: " + tipo + "%0A" +
+  "Sobre mim: " + sobre + "%0A%0A" +
+  "Depois vou mandar as minhas fotos aqui.";
+
+  window.open("https://wa.me/258878872648?text=" + mensagem, "_blank");
+}
+</script>
+
+</body>
+</html>
