@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Painel Admin</title>
+<title>Content Manager</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+CMS.init({config: {backend: {name: 'git-gateway', branch: 'main'}, media_folder: 'images/uploads', public_folder: '/images/uploads', collections: [{name: 'galeria', label: 'Galeria', folder: 'content/galeria', create: true, slug: '{{slug}}', fields: [{label: 'Titulo', name: 'title', widget: 'string'}, {label: 'Foto', name: 'image', widget: 'image'}]}]}});
+</script>
 </body>
 </html>
