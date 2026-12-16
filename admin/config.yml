@@ -1,18 +1,4 @@
-backend:
-  name: git-gateway
-  branch: main
+backend: {name: git-gateway, branch: main}
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
-collections:
-    - name: "galeria"
-    label: "Galeria"
-    folder: "content/galeria"
-    create: true
-    slug: "{{slug}}"
-    fields:
-            - label: Titulo
-        name: title
-        widget: string
-            - label: Foto
-        name: image
-        widget: image
+collections: [{name: "galeria", label: "Galeria", folder: "content/galeria", create: true, slug: "{{slug}}", fields: [{label: "Titulo", name: "title", widget: "string"}, {label: "Foto", name: "image", widget: "image"}]}]
