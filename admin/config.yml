@@ -10,5 +10,9 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-            - {label: "Titulo", name: "title", widget: "string"}
-            - {label: "Foto", name: "image", widget: "image"}
+            - label: Titulo
+        name: title
+        widget: string
+            - label: Foto
+        name: image
+        widget: image
