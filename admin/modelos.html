@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos - Agência Boas e Limpas</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#fff5f7;color:#333}
+header{background:#ff2e7e;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:19px;margin:0}
+#gear{background:#fff;color:#ff2e7e;border:0;font-size:22px;width:42px;height:42px;border-radius:50%;cursor:pointer}
+.grid{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.card img,.card video{width:100%;height:280px;object-fit:cover;display:block;background:#eee}
+.semfoto{width:100%;height:280px;background:#ffe0ec;display:flex;align-items:center;justify-content:center;font-size:50px}
+.info{padding:12px}
+.info h2{margin:0 0 4px;font-size:18px}
+.badge{display:inline-block;background:#ffe0ec;color:#c2185b;padding:4px 8px;border-radius:20px;font-size:12px;margin:2px 2px 2px 0}
+.meta{font-size:13px;color:#666;margin:6px 0;line-height:1.5}
+.desc{font-size:14px;line-height:1.5}
+.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
+.adminBtns{display:flex;gap:8px;margin-top:8px}
+.adminBtns button{flex:1;padding:8px;border-radius:8px;border:0;cursor:pointer}
+.edit{background:#ff2e7e;color:#fff}.del{background:#eee}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;overflow:auto;padding:16px}
+.box{background:#fff;border-radius:16px;padding:16px;max-width:520px;margin:auto}
+.box input,.box textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.box button{width:100%;padding:12px;border:0;border-radius:10px;background:#ff2e7e;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer}
+.close{background:#eee!important;color:#333!important}
+.listItem{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:10px;border-radius:10px;margin:6px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💆‍♀️ Nossas Massagistas</h1>
+  <button id="gear" onclick="abrirAdmin()">⚙️</button>
+</header>
+
+<div class="grid" id="lista"></div>
+
+<div id="modal">
+  <div class="box" id="adminBox"></div>
+</div>
+
+<script>
+let modelos = JSON.parse(localStorage.getItem('modelos_agencia') || '[]');
+let editIndex = -1;
+let modoAdmin = false;
+
+function salvar(){ localStorage.setItem('modelos_agencia', JSON.stringify(modelos)); render(); }
+
+function render(){
+  let el=document.getElementById('lista');
+  if(modelos.length===0){ el.innerHTML='<p style="padding:20px;text-align:center">Ainda não há modelos publicadas.<br>Clica na ⚙️ para adicionar a primeira.</p>'; return; }
+  el.innerHTML = modelos.map((m,i)=>{
+    let midia = "";
+    if(m.video){ midia = `<video src="${m.video}" controls ${m.foto?`poster="${m.foto}"`:''}></video>`; }
+    else if(m.foto){ midia = `<img src="${m.foto}">`; }
+    else { midia = `<div class="semfoto">👤</div>`; }
+    return `<div class="card">${midia}<div class="info">
+      <h2>${m.nome}</h2>
+      <span class="badge">${m.idade} anos</span><span class="badge">${m.local}</span><span class="badge">${m.peso}</span>
+      <div class="meta"><b>Serviços:</b><br>${m.servicos}</div>
+      <div class="desc">${m.desc}</div>
+      <a class="btn" href="https://wa.me/${m.whats}?text=Olá ${encodeURIComponent(m.nome)}, quero marcar massagem">📲 Marcar no WhatsApp</a>
+      ${modoAdmin?`<div class="adminBtns"><button class="edit" onclick="editar(${i})">Editar</button><button class="del" onclick="apagar(${i})">Apagar</button></div>`:''}
+    </div></div>`;
+  }).join('');
+}
+
+function abrirAdmin(){
+  let senha = prompt("Senha do Admin:");
+  if(senha!=="admin123"){ alert("Senha errada!"); return; }
+  modoAdmin=true; render();
+  document.getElementById('modal').style.display='block';
+  document.getElementById('adminBox').innerHTML=`
+    <h2>⚙️ Painel Admin</h2>
+    <button onclick="novoModelo()">+ Adicionar Nova Modelo</button>
+    <h3>Modelos publicadas:</h3>
+    ${modelos.length===0?'<p>Nenhuma ainda.</p>':modelos.map((m,i)=>`<div class="listItem"><span>${m.nome} - ${m.local}</span><button style="width:auto;padding:6px 10px" onclick="editar(${i})">Editar</button></div>`).join('')}
+    <button class="close" onclick="fechar()">Fechar Painel</button>
+    <p style="font-size:12px;color:#888">Para foto/vídeo, cola o link da foto real. Sem foto de IA.</p>`;
+}
+function fechar(){ document.getElementById('modal').style.display='none'; }
+function novoModelo(){ editIndex=-1; mostrarForm(); }
+function editar(i){ editIndex=i; mostrarForm(); }
+function apagar(i){ if(confirm("Apagar "+modelos[i].nome+"?")){ modelos.splice(i,1); salvar(); abrirAdmin(); } }
+
+function mostrarForm(){
+  let m = editIndex>=0 ? modelos[editIndex] : {nome:"",idade:"",local:"",peso:"",servicos:"",desc:"",foto:"",video:"",whats:"258878872648"};
+  document.getElementById('adminBox').innerHTML=`
+    <h2>${editIndex>=0?'Editar':'Nova'} Modelo</h2>
+    <input id="f_nome" placeholder="Nome dela *" value="${m.nome}">
+    <input id="f_idade" type="number" placeholder="Idade *" value="${m.idade}">
+    <input id="f_local" placeholder="Localização * Ex: Maputo - Polana" value="${m.local}">
+    <input id="f_peso" placeholder="Peso Ex: 60kg" value="${m.peso}">
+    <input id="f_servicos" placeholder="Serviços Ex: Relaxante, Pedras Quentes" value="${m.servicos}">
+    <textarea id="f_desc" placeholder="Descrição">${m.desc}</textarea>
+    <input id="f_foto" placeholder="Link da Foto Real" value="${m.foto}">
+    <input id="f_video" placeholder="Link do Vídeo Real (opcional)" value="${m.video}">
+    <input id="f_whats" placeholder="WhatsApp Ex: 258878872648" value="${m.whats}">
+    <button onclick="guardar()">💾 Publicar / Guardar</button>
+    <button class="close" onclick="abrirAdmin()">Voltar</button>`;
+}
+function guardar(){
+  let m={nome:document.getElementById('f_nome').value, idade:document.getElementById('f_idade').value, local:document.getElementById('f_local').value, peso:document.getElementById('f_peso').value, servicos:document.getElementById('f_servicos').value, desc:document.getElementById('f_desc').value, foto:document.getElementById('f_foto').value, video:document.getElementById('f_video').value, whats:document.getElementById('f_whats').value};
+  if(!m.nome){ alert("Preenche o Nome!"); return; }
+  if(editIndex>=0) modelos[editIndex]=m; else modelos.push(m);
+  salvar(); fechar(); alert("Publicado com sucesso!");
+}
+render();
+</script>
+</body>
+</html>
