@@ -1,0 +1,13 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+collections:
+    - name: "galeria"
+    label: "Galeria - Fotos e Vídeos"
+    folder: "_galeria"
+    create: true
+    fields:
+            - {label: "Título", name: "title", widget: "string"}
+            - {label: "Foto ou Vídeo", name: "image", widget: "image"}
