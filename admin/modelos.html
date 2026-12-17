@@ -53,7 +53,7 @@ small{color:#ccc}
 <script>
 let fotos=[],video="",editando=-1,admin=false;
 const $=id=>document.getElementById(id);
-function get(){return JSON.parse(localStorage.getItem('modelos')||'[]')}
+function get(){let l=JSON.parse(localStorage.getItem('modelos')||'null');if(l)return l;return[{nome:'sheyla',idade:20,preco:'3000',local:'Maputo',whats:'878872648',fotos:['../sheyla1.jpg.jpg','../sheyla2.jpg.jpg','../sheyla3.jpg.jpg'],video:'../sheyla.mp4.mp4'}]}
 function set(l){localStorage.setItem('modelos',JSON.stringify(l))}
 
 $('fotoInput').onchange=e=>{
