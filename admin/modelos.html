@@ -1,78 +1,148 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Modelos - Agência Boas e Limpas</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#0f0f1a;color:white}
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#0f0f1a;color:#fff}
 header{padding:20px;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0;font-size:22px}
-.gear{font-size:26px;cursor:pointer;background:none;border:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:16px}
+.gear{font-size:26px;background:none;border:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:16px}
 .card{background:#1c1c2e;border-radius:16px;overflow:hidden}
-.card img,.card video{width:100%;height:320px;object-fit:cover;display:block}
-.card .info{padding:14px}
-.card h3{margin:0 0 6px} .card p{margin:4px 0;color:#ccc;font-size:14px}
-.btn{width:100%;padding:12px;border:none;border-radius:10px;background:#25D366;color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-.btn2{background:#ff2d78}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none}
+.principal{width:100%;height:400px;object-fit:contain;background:#000;display:block}
+video.principal{height:400px}
+.abas{display:flex;gap:8px;padding:10px}
+.aba{flex:1;padding:12px;border:none;border-radius:10px;background:#333;color:#fff;font-weight:bold;cursor:pointer}
+.aba.ativa{background:#ff2d78}
+.miniaturas{display:flex;gap:8px;padding:0 10px 10px;overflow-x:auto}
+.miniaturas img{width:65px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.miniaturas img.ativa{border-color:#ff2d78}
+.info{padding:0 14px 14px}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer}
+.btn2{background:#ff2d78}.btnEdit{background:#444}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none}
 #adminPanel{display:none;padding:16px;background:#222}
-#formAdd{display:none;padding:16px;background:#2a2a3d;border-radius:14px;margin:16px}
-label{font-size:14px;color:#ddd}
-</style>
-</head>
-<body>
-<header><h1>💆‍♀️ Nossas Massagistas</h1><button class="gear" onclick="abrirAdmin()">⚙️</button></header>
+#formAdd{display:none;padding:16px;background:#2a2a3d;border-radius:14px;margin-top:12px}
+#preview{display:flex;gap:8px;flex-wrap:wrap}
+#preview img{width:80px;height:100px;object-fit:contain;background:#000;border-radius:8px}
+small{color:#ccc}
+</style></head><body>
+<header><h2>💆‍♀️ Nossas Massagistas</h2><button class="gear" onclick="abrirAdmin()">⚙️</button></header>
+
 <div id="adminPanel">
-<h2>Painel Admin</h2>
-<button class="btn btn2" onclick="mostrarForm()">+ Adicionar Nova Modelo</button>
+<button class="btn btn2" onclick="novaModelo()">+ Adicionar Nova Modelo</button>
 <div id="formAdd">
-<label>Nome</label><input id="nome" placeholder="Ex: Ana">
-<label>Idade</label><input id="idade" type="number" placeholder="Ex: 24">
-<label>Preço (MT)</label><input id="preco" placeholder="Ex: 1500">
-<label>Localização</label><input id="local" placeholder="Ex: Maputo, Matola">
-<label>📷 Foto Real - Escolher da Galeria</label>
-<input type="file" id="fotoInput" accept="image/*">
-<img id="fotoPreview" style="width:100%;border-radius:12px;display:none;margin-top:8px">
-<label>🎥 Vídeo Real (opcional) - Escolher da Galeria</label>
+<h3 id="tituloForm">Nova Modelo</h3>
+<label>Nome</label><input id="nome">
+<label>Idade</label><input id="idade" type="number">
+<label>Preço (MT)</label><input id="preco">
+<label>Localização</label><input id="local">
+<label>📷 Fotos - a 1ª foto é a foto principal. Podes escolher várias</label>
+<input type="file" id="fotoInput" accept="image/*" multiple>
+<div id="preview"></div>
+<small>Pressiona e segura na galeria para escolher várias. A primeira escolhida fica como principal.</small><br><br>
+<label>🎥 Vídeo - só 1</label>
 <input type="file" id="videoInput" accept="video/*">
-<label>WhatsApp</label><input id="whats" value="258878872648" readonly>
+<label>WhatsApp</label><input id="whats" value="878872648">
 <button class="btn" onclick="salvar()">Guardar Modelo</button>
-</div>
-</div>
+<button class="btn btnEdit" onclick="cancelar()">Cancelar</button>
+</div></div>
+
 <div id="lista" class="grid"></div>
-<p id="vazio" style="text-align:center;color:#aaa">Ainda não há modelos publicadas. Clica na ⚙️ para adicionar a primeira.</p>
+<p id="vazio" style="text-align:center;color:#aaa">Ainda não há modelos. Clica na ⚙️</p>
+
 <script>
-let fotoBase64="", videoBase64="";
-document.getElementById('fotoInput').addEventListener('change',function(e){
-let f=e.target.files[0]; if(!f) return;
-let r=new FileReader(); r.onload=function(){fotoBase64=r.result; let p=document.getElementById('fotoPreview'); p.src=fotoBase64; p.style.display='block';}; r.readAsDataURL(f);
-});
-document.getElementById('videoInput').addEventListener('change',function(e){
-let f=e.target.files[0]; if(!f) return;
-let r=new FileReader(); r.onload=function(){videoBase64=r.result;}; r.readAsDataURL(f);
-});
-function getModelos(){return JSON.parse(localStorage.getItem('modelos')||'[]')}
-function mostrar(){
-let lista=getModelos(); let div=document.getElementById('lista'); div.innerHTML='';
-document.getElementById('vazio').style.display=lista.length?'none':'block';
-lista.forEach((m,i)=>{
-div.innerHTML+=`<div class="card">${m.video?`<video src="${m.video}" controls></video>`:`<img src="${m.foto}">`}<div class="info"><h3>${m.nome}, ${m.idade}</h3><p>📍 ${m.local}</p><p>💰 ${m.preco} MT</p><button class="btn" onclick="window.open('https://wa.me/258${m.whats}')">WhatsApp</button></div></div>`;
-});
-}
+let fotos=[],video="",editando=-1,admin=false;
+const $=id=>document.getElementById(id);
+function get(){return JSON.parse(localStorage.getItem('modelos')||'[]')}
+function set(l){localStorage.setItem('modelos',JSON.stringify(l))}
+
+$('fotoInput').onchange=e=>{
+  let arquivos=[...e.target.files]; fotos=new Array(arquivos.length);
+  arquivos.forEach((f,i)=>{
+    let r=new FileReader();
+    r.onload=()=>{fotos[i]=r.result;mostrarPreview()};
+    r.readAsDataURL(f);
+  });
+};
+$('videoInput').onchange=e=>{
+  let f=e.target.files[0]; if(!f)return;
+  let r=new FileReader(); r.onload=()=>video=r.result; r.readAsDataURL(f);
+};
+function mostrarPreview(){$('preview').innerHTML=fotos.filter(Boolean).map(f=>`<img src="${f}">`).join('')}
 function abrirAdmin(){
-let s=prompt('Senha do Admin:'); if(s!=="admin123"){alert('Senha errada!');return;}
-document.getElementById('adminPanel').style.display='block';
+  if(prompt('Senha do Admin:')!=="admin123")return alert('Senha errada!');
+  admin=true;$('adminPanel').style.display='block';mostrar();
 }
-function mostrarForm(){document.getElementById('formAdd').style.display='block';}
+function novaModelo(){
+  editando=-1;fotos=[];video="";
+  ['nome','idade','preco','local'].forEach(i=>$(i).value='');
+  $('whats').value='878872648';$('fotoInput').value='';$('videoInput').value='';
+  $('tituloForm').textContent='Nova Modelo';mostrarPreview();
+  $('formAdd').style.display='block';
+}
+function editar(i){
+  let m=get()[i];editando=i;
+  fotos=m.fotos||(m.foto?[m.foto]:[]);video=m.video||"";
+  $('nome').value=m.nome;$('idade').value=m.idade;$('preco').value=m.preco;
+  $('local').value=m.local;$('whats').value=m.whats||'878872648';
+  $('tituloForm').textContent='Editar: '+m.nome;
+  mostrarPreview();$('formAdd').style.display='block';window.scrollTo(0,0);
+  alert('Escolhe fotos novas para trocar. Se não escolheres, ficam as antigas.');
+}
+function apagar(i){if(confirm('Apagar esta modelo?')){let l=get();l.splice(i,1);set(l);mostrar()}}
+function cancelar(){$('formAdd').style.display='none'}
 function salvar(){
-let m={nome:document.getElementById('nome').value,idade:document.getElementById('idade').value,preco:document.getElementById('preco').value,local:document.getElementById('local').value,foto:fotoBase64,video:videoBase64,whats:document.getElementById('whats').value};
-if(!m.nome||!fotoBase64){alert('Preenche nome e escolhe foto!');return;}
-let l=getModelos(); l.push(m); localStorage.setItem('modelos',JSON.stringify(l));
-alert('Guardada!'); location.reload();
+  fotos=fotos.filter(Boolean);
+  if(!$('nome').value||!fotos.length)return alert('Preenche nome e escolhe pelo menos 1 foto!');
+  let m={nome:$('nome').value,idade:$('idade').value,preco:$('preco').value,local:$('local').value,fotos,video,whats:$('whats').value};
+  let l=get(); editando>=0?l[editando]=m:l.push(m);
+  try{set(l)}catch(e){return alert('Fotos/vídeo muito grandes. Usa vídeo curto e fotos mais leves.')}
+  alert('Guardada!');cancelar();mostrar();
+}
+
+// Cliente: trocar entre Fotos e Vídeo
+function verFotos(i){
+  $('foto-'+i).style.display='block';
+  $('video-'+i).style.display='none';$('video-'+i).pause();
+  $('minis-'+i).style.display='flex';
+  $('abaFoto-'+i).classList.add('ativa');$('abaVideo-'+i).classList.remove('ativa');
+}
+function verVideo(i){
+  $('foto-'+i).style.display='none';
+  $('minis-'+i).style.display='none';
+  let v=$('video-'+i);v.style.display='block';v.play();
+  $('abaVideo-'+i).classList.add('ativa');$('abaFoto-'+i).classList.remove('ativa');
+}
+function trocarFoto(i,src,el){
+  $('foto-'+i).src=src;
+  el.parentElement.querySelectorAll('img').forEach(x=>x.classList.remove('ativa'));
+  el.classList.add('ativa');
+}
+
+function mostrar(){
+  let l=get();$('vazio').style.display=l.length?'none':'block';
+  $('lista').innerHTML=l.map((m,i)=>{
+    let fs=m.fotos||(m.foto?[m.foto]:[]);
+    return `<div class="card">
+    <img id="foto-${i}" class="principal" src="${fs[0]}">
+    <video id="video-${i}" class="principal" src="${m.video||''}" controls style="display:none"></video>
+
+    <div class="abas">
+      <button id="abaFoto-${i}" class="aba ativa" onclick="verFotos(${i})">📷 Fotos (${fs.length})</button>
+      <button id="abaVideo-${i}" class="aba" onclick="${m.video?`verVideo(${i})`:`alert('Esta modelo ainda não tem vídeo')`}">🎥 Vídeo</button>
+    </div>
+
+    <div id="minis-${i}" class="miniaturas">
+      ${fs.map((f,j)=>`<img src="${f}" class="${j==0?'ativa':''}" onclick="trocarFoto(${i},this.src,this)">`).join('')}
+    </div>
+
+    <div class="info"><h3>${m.nome}, ${m.idade}</h3>
+    <p>📍 ${m.local}</p><p>💰 ${m.preco} MT</p>
+    <button class="btn" onclick="window.open('https://wa.me/258${m.whats||'878872648'}')">WhatsApp</button>
+    ${admin?`<button class="btn btnEdit" onclick="editar(${i})">✏️ Editar fotos e vídeo</button>
+    <button class="btn btn2" onclick="apagar(${i})">🗑️ Apagar</button>`:''}
+    </div></div>`;
+  }).join('');
 }
 mostrar();
-</script>
-</body>
-</html>
+</script></body></html>
