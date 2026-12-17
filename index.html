@@ -11,10 +11,15 @@ nav{background:#a61e5e;padding:10px;text-align:center}
 nav a{color:white;margin:8px;text-decoration:none;font-weight:bold;cursor:pointer}
 section{padding:25px;max-width:900px;margin:auto}
 .card{background:white;border-radius:15px;padding:15px;margin:15px 0;box-shadow:0 2px 8px #ccc}
-.card img{width:100%;border-radius:12px}
+.card img,.card video,.card iframe{width:100%;border-radius:12px;margin:5px 0}
+.card iframe{height:320px;border:0}
 input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 .btn{background:#d63384;color:white;border:0;padding:13px 20px;border-radius:25px;margin:7px;cursor:pointer;font-weight:bold}
 .hidden{display:none}
+.hero{text-align:center;font-size:19px;line-height:1.6}
+.hero h2{color:#d63384;font-size:34px}
+footer{background:#a61e5e;color:white;text-align:center;padding:25px;margin-top:30px}
+footer a{color:white;font-weight:bold}
 #idadeBox{position:fixed;inset:0;background:rgba(0,0,0,.85);color:white;display:flex;align-items:center;justify-content:center;z-index:99;text-align:center}
 </style>
 </head>
@@ -25,10 +30,24 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 <a onclick="abrir('sobre')">Início</a>
 <a onclick="abrir('catalogo')">Catálogo</a>
 <a onclick="abrir('cadastro')">Cadastrar como modelo</a>
+<a onclick="abrir('termos')">Termos da Agência</a>
 <a onclick="abrir('contacto')">Contacto</a>
 <a onclick="abrir('admin')">Painel Administrador</a>
 </nav>
-<section id="sobre" class="pagina"><h2>Sobre a agência</h2><p>Modelos verificadas, com privacidade e segurança.</p></section>
+<section id="sobre" class="pagina">
+<div class="card hero">
+<h2>🔥 Beleza, charme e discrição 🔥</h2>
+<p><b>Procuras companhia de luxo, presença marcante e momentos inesquecíveis?</b></p>
+<p>Na <b>Boas e Limpas</b> encontras modelos selecionadas, elegantes, sensuais e verificadas, prontas para te acompanhar com classe, respeito e total privacidade.</p>
+<p>💋 Catálogo privado só para clientes aprovados<br>
+✨ Modelos femininas e masculinas<br>
+🔒 Sigilo garantido, sem exposição<br>
+📍 Atendimento com marcação</p>
+<p><b>Não fiques só a imaginar. Pede acesso ao catálogo e escolhe quem vai tirar o teu fôlego.</b></p>
+<button class="btn" onclick="abrir('catalogo')">Quero ver o catálogo 🔥</button>
+<button class="btn" onclick="abrir('cadastro')">Quero ser modelo 💃</button>
+</div>
+</section>
 <section id="catalogo" class="pagina hidden">
 <h2>Catálogo</h2>
 <div id="bloqueio" class="card">
@@ -58,15 +77,33 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 <input id="mIdade" type="number" placeholder="Idade">
 <input id="mTel" placeholder="Telefone / WhatsApp">
 <input id="mCidade" placeholder="Cidade">
-<label>A tua foto, o rosto fica desfocado:</label>
-<input id="mFoto" type="file" accept="image/*">
+<label>As tuas fotos, o rosto fica desfocado:</label>
+<input id="mFotos" type="file" accept="image/*" multiple>
+<input id="mVideo" placeholder="Link do vídeo, YouTube ou mp4, opcional">
 <button class="btn" onclick="cadastrarModelo()">Enviar cadastro</button>
 <p id="mMsg"></p>
 </div>
 </section>
+<section id="termos" class="pagina hidden">
+<h2>Termos da Agência Boas e Limpas</h2>
+<div class="card">
+<p><b>1. Maioridade:</b> Só aceitamos clientes e modelos com 18 anos ou mais.</p>
+<p><b>2. Privacidade:</b> Fotos, números e conversas são confidenciais. É proibido tirar prints, gravar, partilhar ou publicar fotos do catálogo.</p>
+<p><b>3. Acesso ao catálogo:</b> O acesso é pessoal, depois de pedido, pagamento e aprovação da administração. Quem partilhar o acesso perde a entrada sem reembolso.</p>
+<p><b>4. Pagamentos e marcações:</b> Valores, local e horário são combinados apenas com a agência. A marcação só fica confirmada depois da confirmação da agência.</p>
+<p><b>5. Respeito:</b> É proibido insultar, ameaçar, forçar ou desrespeitar modelos e clientes. Quem desrespeitar é bloqueado.</p>
+<p><b>6. Modelos:</b> As modelos usam nome artístico e rosto desfocado para proteção. Nenhuma modelo é obrigada a aceitar marcação.</p>
+<p><b>7. Segurança:</b> A agência pode recusar ou cancelar qualquer pedido ou cadastro sem aviso, por segurança.</p>
+<p><b>8. Responsabilidade:</b> Cliente e modelo são adultos e responsáveis pelos seus atos fora da intermediação da agência.</p>
+<p><b>9. Cancelamentos:</b> Cancelamentos devem ser avisados com antecedência à agência pelo WhatsApp.</p>
+<p>Ao pedir acesso ou cadastrar-se, aceitas estes termos.</p>
+</div>
+</section>
 <section id="contacto" class="pagina hidden">
 <h2>Contacto da agência</h2>
-<a href="https://wa.me/258840000000"><button class="btn">Falar no WhatsApp</button></a>
+<a href="https://wa.me/258878872648"><button class="btn">WhatsApp 87 887 2648</button></a>
+<a href="https://wa.me/258843712358"><button class="btn">WhatsApp 84 371 2358</button></a>
+<a href="https://t.me/+lzT5y7tRSBkwZDg0"><button class="btn">Canal do Telegram</button></a>
 </section>
 <section id="admin" class="pagina hidden">
 <h2>Painel Administrador</h2>
@@ -76,10 +113,31 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 <button class="btn" onclick="login()">Entrar</button>
 </div>
 <div id="adminBox" class="hidden">
-<h3>Pedidos de acesso</h3><div id="pedidos"></div>
-<h3>Cadastros de modelos</h3><div id="cadastros"></div>
+<div class="card">
+<h3>➕ Adicionar modelo ao catálogo</h3>
+<input id="adNome" placeholder="Nome artístico">
+<select id="adGenero"><option>Feminino</option><option>Masculino</option></select>
+<input id="adIdade" type="number" placeholder="Idade">
+<input id="adTel" placeholder="Telefone / WhatsApp">
+<input id="adCidade" placeholder="Cidade">
+<label>Várias fotos:</label>
+<input id="adFotos" type="file" accept="image/*" multiple>
+<input id="adVideo" placeholder="Link do vídeo, YouTube ou mp4, opcional">
+<button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
+<p id="adMsg"></p>
+</div>
+<h3>👥 Pedidos de cadastro dos clientes</h3><div id="pedidos"></div>
+<h3>💃 Cadastros das modelos</h3><div id="cadastros"></div>
 </div>
 </section>
+<footer>
+<h3>💖 Boas e Limpas</h3>
+<p>📲 WhatsApp da agência:</p>
+<p><a href="https://wa.me/258878872648">87 887 2648</a></p>
+<p><a href="https://wa.me/258843712358">84 371 2358</a></p>
+<p>✈️ <a href="https://t.me/+lzT5y7tRSBkwZDg0">Canal do Telegram</a></p>
+<p>Só para maiores de 18 anos 🔞</p>
+</footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -101,14 +159,12 @@ firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const auth=firebase.auth();
 let modelos=[];
-function lerFoto(input,proteger){
+function lerFoto(f,proteger){
 return new Promise(function(res,rej){
-const f=input.files[0];
-if(!f)return rej(new Error('Escolhe uma foto'));
 const img=new Image();
 img.onload=function(){
 const c=document.createElement('canvas');
-const e=Math.min(1,800/img.width);
+const e=Math.min(1,700/img.width);
 c.width=img.width*e;c.height=img.height*e;
 const x=c.getContext('2d');
 x.drawImage(img,0,0,c.width,c.height);
@@ -123,16 +179,34 @@ x.font='bold '+(c.width/12)+'px Arial';x.textAlign='center';
 x.fillStyle='rgba(255,255,255,0.45)';
 x.fillText('BOAS E LIMPAS',0,0);
 }
-res(c.toDataURL('image/jpeg',0.75));
+res(c.toDataURL('image/jpeg',0.65));
 };
+img.onerror=rej;
 img.src=URL.createObjectURL(f);
 });
+}
+async function lerFotos(input,proteger){
+const fotos=[];
+for(const f of input.files){fotos.push(await lerFoto(f,proteger));}
+return fotos;
+}
+function videoHTML(url){
+if(!url)return '';
+let id='';
+if(url.includes('youtube.com/watch'))id=new URL(url).searchParams.get('v');
+if(url.includes('youtu.be/'))id=url.split('youtu.be/')[1].split('?')[0];
+if(id)return '<iframe src="https://www.youtube.com/embed/'+id+'" allowfullscreen></iframe>';
+return '<video controls src="'+url+'"></video>';
+}
+function fotosHTML(m){
+const fotos=m.fotos||(m.foto?[m.foto]:[]);
+return fotos.map(function(f){return '<img src="'+f+'">';}).join('')+videoHTML(m.video);
 }
 async function pedirAcesso(){
 try{
 const tel=pTel.value.replace(/\D/g,'');
-if(!tel){pMsg.textContent='Escreve o teu número.';return;}
-const foto=await lerFoto(pFoto,false);
+if(!tel||!pFoto.files[0]){pMsg.textContent='Escreve o número e escolhe a foto.';return;}
+const foto=await lerFoto(pFoto.files[0],false);
 await db.collection('pedidos').doc(tel).set({nome:pNome.value,tel:tel,foto:foto,estado:'pendente'});
 pMsg.textContent='✅ Enviado! Aguarda a aprovação do administrador.';
 }catch(e){pMsg.textContent='Erro: '+e.message;}
@@ -154,15 +228,17 @@ function mostrar(g){
 let html='';
 modelos.forEach(function(m){
 if(g==='todos'||m.genero===g){
-html+='<div class="card"><img src="'+m.foto+'"><div><b>'+m.nome+'</b><br>'+m.genero+' • '+m.idade+' anos<br>'+(m.cidade||'')+'</div></div>';
+html+='<div class="card">'+fotosHTML(m)+'<div><b>'+m.nome+'</b><br>'+m.genero+' • '+m.idade+' anos<br>'+(m.cidade||'')+'</div></div>';
 }});
 lista.innerHTML=html||'<p>Ainda sem modelos.</p>';
 }
 async function cadastrarModelo(){
 if(+mIdade.value<18){mMsg.textContent='Só maiores de 18 anos.';return;}
+if(!mFotos.files.length){mMsg.textContent='Escolhe pelo menos uma foto.';return;}
 try{
-const foto=await lerFoto(mFoto,true);
-await db.collection('cadastros').add({nome:mNome.value,genero:mGenero.value,idade:mIdade.value,tel:mTel.value,cidade:mCidade.value,foto:foto,estado:'pendente'});
+mMsg.textContent='A enviar...';
+const fotos=await lerFotos(mFotos,true);
+await db.collection('cadastros').add({nome:mNome.value,genero:mGenero.value,idade:mIdade.value,tel:mTel.value,cidade:mCidade.value,fotos:fotos,video:mVideo.value,estado:'pendente'});
 mMsg.textContent='✅ Cadastro enviado! A agência vai analisar.';
 }catch(e){mMsg.textContent='Erro: '+e.message;}
 }
@@ -174,6 +250,15 @@ adminBox.classList.remove('hidden');
 carregarAdmin();
 }catch(e){alert(e.message);}
 }
+async function adicionarModelo(){
+if(!adFotos.files.length){adMsg.textContent='Escolhe pelo menos uma foto.';return;}
+try{
+adMsg.textContent='A adicionar...';
+const fotos=await lerFotos(adFotos,true);
+await db.collection('modelos').add({nome:adNome.value,genero:adGenero.value,idade:adIdade.value,tel:adTel.value,cidade:adCidade.value,fotos:fotos,video:adVideo.value});
+adMsg.textContent='✅ Modelo adicionada ao catálogo!';
+}catch(e){adMsg.textContent='Erro: '+e.message;}
+}
 async function carregarAdmin(){
 const p=await db.collection('pedidos').get();
 let html='';
@@ -181,14 +266,14 @@ p.forEach(function(d){
 const v=d.data();
 html+='<div class="card"><img src="'+v.foto+'"><div>'+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div></div>';
 });
-pedidos.innerHTML=html||'Sem pedidos';
+pedidos.innerHTML=html||'Sem pedidos de clientes';
 const c=await db.collection('cadastros').get();
 html='';
 c.forEach(function(d){
 const v=d.data();
-html+='<div class="card"><img src="'+v.foto+'"><div>'+v.nome+' - '+v.genero+' - '+v.tel+'<br><button class="btn" onclick="aprovarModelo(\''+d.id+'\')">Aprovar e pôr no catálogo</button></div></div>';
+html+='<div class="card">'+fotosHTML(v)+'<div>'+v.nome+' - '+v.genero+' - '+v.tel+'<br><button class="btn" onclick="aprovarModelo(\''+d.id+'\')">Aprovar e pôr no catálogo</button></div></div>';
 });
-cadastros.innerHTML=html||'Sem cadastros';
+cadastros.innerHTML=html||'Sem cadastros de modelos';
 }
 async function aprovarPedido(id){
 await db.collection('pedidos').doc(id).update({estado:'aprovado'});
