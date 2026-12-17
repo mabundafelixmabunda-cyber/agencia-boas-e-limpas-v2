@@ -21,6 +21,7 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 .hidden{display:none}
 .hero{max-width:620px;margin:35px auto;text-align:center;font-size:16px;line-height:1.5;background:rgba(20,0,15,.58);color:white;border:1px solid rgba(255,215,0,.65);border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.6)}
 .hero h2{color:#ffb3d9;font-size:30px;margin:5px 0;text-shadow:0 2px 8px black}
+.aviso{background:#fff3cd;border:2px solid #ffc107;color:#664d03;border-radius:12px;padding:14px;margin:10px 0;font-weight:bold;text-align:center;line-height:1.5}
 h2{color:white;text-shadow:0 2px 6px black}
 .card h2,.card h3{color:#d63384;text-shadow:none}
 footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;margin-top:30px}
@@ -84,6 +85,7 @@ footer p{margin:4px 0;font-size:13px}
 <section id="cadastro" class="pagina hidden">
 <h2>Cadastrar como modelo</h2>
 <div class="card">
+<div class="aviso">⚠️ AVISO IMPORTANTE ⚠️<br>Para fazer parte da agência <b>Boas e Limpas</b>, tens de fazer um <b>TESTE</b> primeiro.<br>O cadastro sozinho não garante entrada. Depois de enviares, a agência vai contactar-te para o teste e só depois da aprovação é que entras no catálogo.</div>
 <input id="mNome" placeholder="Nome artístico">
 <select id="mGenero"><option>Feminino</option><option>Masculino</option></select>
 <input id="mIdade" type="number" placeholder="Idade">
@@ -104,7 +106,7 @@ footer p{margin:4px 0;font-size:13px}
 <p><b>3. Acesso ao catálogo:</b> O acesso é pessoal, depois de pedido, pagamento e aprovação da administração. Quem partilhar o acesso perde a entrada sem reembolso.</p>
 <p><b>4. Pagamentos e marcações:</b> Valores, local e horário são combinados apenas com a agência. A marcação só fica confirmada depois da confirmação da agência.</p>
 <p><b>5. Respeito:</b> É proibido insultar, ameaçar, forçar ou desrespeitar modelos e clientes. Quem desrespeitar é bloqueado.</p>
-<p><b>6. Modelos:</b> As modelos usam nome artístico e rosto desfocado para proteção. Nenhuma modelo é obrigada a aceitar marcação.</p>
+<p><b>6. Modelos:</b> As modelos usam nome artístico e rosto desfocado para proteção. Nenhuma modelo é obrigada a aceitar marcação. Para fazer parte da agência é obrigatório fazer o teste e ser aprovada.</p>
 <p><b>7. Segurança:</b> A agência pode recusar ou cancelar qualquer pedido ou cadastro sem aviso, por segurança.</p>
 <p><b>8. Responsabilidade:</b> Cliente e modelo são adultos e responsáveis pelos seus atos fora da intermediação da agência.</p>
 <p><b>9. Cancelamentos:</b> Cancelamentos devem ser avisados com antecedência à agência pelo WhatsApp.</p>
@@ -253,7 +255,7 @@ try{
 mMsg.textContent='A enviar...';
 const fotos=await lerFotos(mFotos,true);
 await db.collection('cadastros').add({nome:mNome.value,genero:mGenero.value,idade:mIdade.value,tel:mTel.value,cidade:mCidade.value,fotos:fotos,video:mVideo.value,estado:'pendente'});
-mMsg.textContent='✅ Cadastro enviado! A agência vai analisar.';
+mMsg.textContent='✅ Cadastro enviado! Aguarda o contacto da agência para fazeres o TESTE.';
 }catch(e){mMsg.textContent='Erro: '+e.message;}
 }
 async function login(){
