@@ -117,7 +117,7 @@ new MutationObserver(function(){
 }).observe(document.getElementById('msg'),{childList:true,characterData:true,subtree:true});
 new MutationObserver(function(){
   var c=document.getElementById('catalogo');
-  if(c.style.display=='block'){document.getElementById('home').style.display='none';window.scrollTo(0,0);}
+  if(c.style.display=='block'){document.getElementById('home').style.display='block';window.scrollTo(0,0);}
 }).observe(document.getElementById('catalogo'),{attributes:true,attributeFilter:['style']});
 </script>
 </body>
