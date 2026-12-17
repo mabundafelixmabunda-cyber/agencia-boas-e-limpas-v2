@@ -8,7 +8,7 @@
 body{font-family:Arial;margin:0;background:#fff0f6;color:#333}
 header{background:#d63384;color:white;padding:20px;text-align:center}
 nav{background:#a61e5e;padding:10px;text-align:center}
-nav a{color:white;margin:8px;text-decoration:none;font-weight:bold}
+nav a{color:white;margin:8px;text-decoration:none;font-weight:bold;cursor:pointer}
 section{padding:25px;max-width:900px;margin:auto}
 .card{background:white;border-radius:15px;padding:15px;margin:15px 0;box-shadow:0 2px 8px #ccc}
 .card img{width:100%;border-radius:12px}
@@ -22,13 +22,14 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 <div id="idadeBox"><div><h2>🔞 Tens mais de 18 anos?</h2><button class="btn" onclick="idadeBox.style.display='none'">Sim, tenho +18</button></div></div>
 <header><h1>💖 Boas e Limpas</h1><p>Agência de modelos</p></header>
 <nav>
-<a href="#catalogo">Catálogo</a>
-<a href="#cadastro">Cadastrar como modelo</a>
-<a href="#contacto">Contacto</a>
-<a href="#admin">Painel Administrador</a>
+<a onclick="abrir('sobre')">Início</a>
+<a onclick="abrir('catalogo')">Catálogo</a>
+<a onclick="abrir('cadastro')">Cadastrar como modelo</a>
+<a onclick="abrir('contacto')">Contacto</a>
+<a onclick="abrir('admin')">Painel Administrador</a>
 </nav>
-<section id="sobre"><h2>Sobre a agência</h2><p>Modelos verificadas, com privacidade e segurança.</p></section>
-<section id="catalogo">
+<section id="sobre" class="pagina"><h2>Sobre a agência</h2><p>Modelos verificadas, com privacidade e segurança.</p></section>
+<section id="catalogo" class="pagina hidden">
 <h2>Catálogo</h2>
 <div id="bloqueio" class="card">
 <h3>🔒 Pedir acesso</h3>
@@ -49,7 +50,7 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 </div>
 <div id="lista"></div>
 </section>
-<section id="cadastro">
+<section id="cadastro" class="pagina hidden">
 <h2>Cadastrar como modelo</h2>
 <div class="card">
 <input id="mNome" placeholder="Nome artístico">
@@ -63,15 +64,15 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 <p id="mMsg"></p>
 </div>
 </section>
-<section id="contacto">
+<section id="contacto" class="pagina hidden">
 <h2>Contacto da agência</h2>
 <a href="https://wa.me/258840000000"><button class="btn">Falar no WhatsApp</button></a>
 </section>
-<section id="admin">
+<section id="admin" class="pagina hidden">
 <h2>Painel Administrador</h2>
 <div id="loginBox" class="card">
-<input id="aEmail" type="email" placeholder="Email">
-<input id="aPass" type="password" placeholder="Senha">
+<input id="aEmail" type="email" placeholder="Email" autocomplete="off">
+<input id="aPass" type="password" placeholder="Senha" autocomplete="new-password">
 <button class="btn" onclick="login()">Entrar</button>
 </div>
 <div id="adminBox" class="hidden">
@@ -83,6 +84,11 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+function abrir(id){
+document.querySelectorAll('.pagina').forEach(function(s){s.classList.add('hidden');});
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
+}
 const firebaseConfig={
 apiKey:"AIzaSyA_ic-jS88SVfewo-1Nc3KD3HqtzgRbusg",
 authDomain:"agencia-boas-e-limpas.firebaseapp.com",
