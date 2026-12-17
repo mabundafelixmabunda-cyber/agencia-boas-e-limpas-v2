@@ -3,85 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boas e Limpas</title>
+<title>Agência Boas e Limpas</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;margin:0;background:#111111;padding-bottom:80px;color:white}
-.top{background:#000000;color:#d4af37;padding:30px 15px;text-align:center}
-.top h1{margin:0;font-size:28px}
-.container{max-width:1100px;margin:auto;padding:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.card{background:#1c1c1c;padding:20px;border-radius:15px;box-shadow:0 2px 10px #0001;margin-bottom:15px}
-.card img{width:100%;height:250px;object-fit:cover;border-radius:10px}
-.btn{display:inline-block;background:#25D366;color:white;padding:15px 30px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px 0}
-.depo{background:#222222;padding:15px;border-radius:10px;margin:10px 0;border-left:4px solid #d4af37}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#000000;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:100}
-.menu a{text-decoration:none;color:#cccccc;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.menu a span{font-size:22px}
-.menu a.ativo{color:#d4af37;font-weight:bold}
-.fixo-whats{position:fixed;bottom:80px;right:15px;background:#25D366;color:white;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px #0003}
-@media(max-width:700px){
-  .grid{grid-template-columns:1fr}
-  .top h1{font-size:24px}
-}
+body{font-family:Arial;margin:0;background:#111111;color:white;padding-bottom:80px}
+.top{background:#000000;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;flex-wrap:wrap;gap:12px;border-bottom:2px solid #d4af37}
+.menu-topo{display:flex;gap:16px;flex-wrap:wrap}
+.menu-topo a{color:white;text-decoration:none;font-weight:bold;font-size:15px}
+.menu-topo a:hover{color:#d4af37}
+.marca{display:flex;align-items:center;gap:10px}
+.marca img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #d4af37}
+.marca span{color:#d4af37;font-size:21px;font-weight:bold}
+.sobre{text-align:center;padding:38px 20px 10px}
+.sobre h1{color:#d4af37;font-size:34px;margin:0 0 14px}
+.sobre p{font-size:20px;line-height:1.6;max-width:800px;margin:auto}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:#1c1c1c;border-radius:14px;padding:18px;margin:16px 0}
+.card h2{color:#d4af37}
+.btn{display:inline-block;background:#d4af37;color:black;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px}
+.btn-whats{background:#25D366;color:white}
+.modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.modelo{background:#1c1c1c;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}
+.foto{position:relative}
+.foto img{width:100%;height:230px;object-fit:cover;display:block}
+.rosto{position:absolute;top:0;left:0;right:0;height:38%;backdrop-filter:blur(14px)}
+.foto:after{content:"Agência Boas e Limpas";position:absolute;bottom:10px;left:0;right:0;color:#d4af37;font-weight:bold;text-shadow:1px 1px 3px black;transform:rotate(-8deg)}
+.sexo{color:#d4af37;font-weight:bold}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#000000;display:flex;justify-content:space-around;padding:9px 0;border-top:1px solid #333}
+.menu a{color:#cccccc;text-decoration:none;text-align:center;font-size:12px}
+.menu a span{display:block;font-size:21px}
+.menu a.ativo{color:#d4af37}
 </style>
 </head>
 <body>
 
-<div class="top" id="inicio">
-<h1>💆‍♀️ Agência Boas e Limpas</h1>
-<p>Massagem, Beleza e Bem-Estar | Matola - Maputo</p>
-<a class="btn" href="https://wa.me/258878872648?text=Olá,%20quero%20marcar">💬 Falar no WhatsApp</a>
+<header class="top">
+<nav class="menu-topo">
+<a href="#catalogo">Catálogo</a>
+<a href="cadastrar.html">Cadastrar como Modelo</a>
+<a href="#contacto">Contacto da Agência</a>
+<a href="admin/">Painel Administrativo</a>
+</nav>
+<div class="marca">
+<img src="admin/logo.png" alt="Logo da Agência">
+<span>Agência Boas e Limpas</span>
 </div>
-<div style="text-align:center"><br><a class="btn" href="admin/modelos.html">📷 Ver Modelos</a></div>
+</header>
+
+<section class="sobre">
+<h1>O que fazemos</h1>
+<p>Ligamos modelos a clientes com segurança, respeito e profissionalismo. Vê o nosso catálogo, escolhe com confiança e fala connosco. Se queres trabalhar como modelo, faz o teu cadastro.</p>
+<a class="btn" href="#catalogo">Ver Catálogo</a>
+<a class="btn" href="cadastrar.html">Cadastrar como Modelo</a>
+</section>
+
 <div class="container">
+<section class="card" id="catalogo">
+<h2>Catálogo</h2>
+<div class="modelos">
+<div class="modelo">
+<div class="foto"><img src="admin/logo.png"><div class="rosto"></div></div>
+<h3>Modelo</h3>
+<p class="sexo">Feminino</p>
+</div>
+</div>
+</section>
 
-<div class="card" id="servicos">
-<h2>✨ Serviços</h2>
-<p><b>Massagem Simples - 500 MT</b><br>Relaxa e tira dores nas costas e pernas</p>
-<p><b>Massagem Tântrica - 1000 MT</b><br>Relaxamento total corpo e mente, 1h a 2h</p>
-<p><b>Limpeza de Pele - 800 MT</b><br>Pele limpa e brilhante</p>
-<p><b>Manicure & Pedicure - 400 MT</b><br>Unhas lindas e pés cuidados</p>
+<section class="card" id="contacto">
+<h2>Contacto da Agência</h2>
+<p>Fala connosco para mais informações.</p>
+<a class="btn btn-whats" href="#">WhatsApp da Agência</a>
+</section>
 </div>
-
-<div class="card" id="antes">
-<h2>📸 Antes & Depois</h2>
-<div class="grid">
-<img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800">
-<img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800">
-</div>
-<p style="text-align:center;color:#888">Antes ➡️ Depois de uma sessão</p>
-</div>
-
-<div class="card" id="galeria">
-<h2>🖼️ Galeria</h2>
-<div class="grid">
-<a href="admin/modelos.html"><img src="sheyla1.jpg.jpg" style="width:100%;border-radius:12px"><br>Sheyla - Ver fotos e vídeo</a>
-</div>
-</div>
-
-<div class="card" id="depoimentos">
-<h2>💬 Depoimentos</h2>
-<div class="depo"><b>⭐⭐⭐⭐⭐ Ana - Matola</b><br>"Melhor massagem! Saí de lá nova."</div>
-<div class="depo"><b>⭐⭐⭐⭐⭐ Carla - Maputo</b><br>"Muito profissional, voltei 3 vezes."</div>
-<div class="depo"><b>⭐⭐⭐⭐⭐ Jéssica - Matola</b><br>"Ambiente limpo e cheiroso."</div>
-</div>
-
-<div class="card" style="text-align:center">
-<h2>📲 Marca Agora</h2>
-<p>Todos os dias 8h às 20h</p>
-<a class="btn" href="https://wa.me/258878872648">Marcar - 87 887 2648</a><br>
-<a href="cadastrar.html" style="color:#e91e63;font-weight:bold">Quero trabalhar na agência →</a>
-</div>
-
-</div>
-
-<a class="fixo-whats" href="https://wa.me/258878872648">💬 WhatsApp</a>
 
 <nav class="menu">
-<a href="#inicio" class="ativo"><span>🏠</span>Início</a>
-<a href="#galeria"><span>🖼️</span>Galeria</a>
-<a href="#servicos"><span>💆‍♀️</span>Serviços</a>
+<a class="ativo" href="index.html"><span>🏠</span>Início</a>
+<a href="#catalogo"><span>📸</span>Catálogo</a>
+<a href="cadastrar.html"><span>📝</span>Cadastrar</a>
+<a href="#contacto"><span>📞</span>Contacto</a>
 </nav>
 
 </body>
