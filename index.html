@@ -65,13 +65,13 @@ footer p{margin:4px 0;font-size:13px}
 <h2>Catálogo</h2>
 <div id="bloqueio" class="card">
 <h3>🔒 Pedir acesso</h3>
-<p>Envia a tua foto e número. Depois do pagamento e aprovação, o catálogo abre.</p>
+<p>Para teres acesso, faz o pagamento, envia o <b>comprovativo</b> e deixa o teu <b>número</b>. Depois da aprovação da agência, o catálogo abre.</p>
 <input id="pNome" placeholder="O teu nome">
-<input id="pTel" placeholder="Número de telefone">
-<label>A tua foto:</label><input id="pFoto" type="file" accept="image/*">
-<button class="btn" onclick="pedirAcesso()">Pedir acesso</button>
+<input id="pTel" placeholder="O teu número de telefone">
+<label>Comprovativo do pagamento:</label><input id="pFoto" type="file" accept="image/*">
+<button class="btn" onclick="pedirAcesso()">Enviar comprovativo</button>
 <hr>
-<input id="pTel2" placeholder="Já pediste? Escreve o teu número">
+<input id="pTel2" placeholder="Já enviaste? Escreve o teu número">
 <button class="btn" onclick="verificarAcesso()">Verificar aprovação</button>
 <p id="pMsg"></p>
 </div>
@@ -103,7 +103,7 @@ footer p{margin:4px 0;font-size:13px}
 <div class="card">
 <p><b>1. Maioridade:</b> Só aceitamos clientes e modelos com 18 anos ou mais.</p>
 <p><b>2. Privacidade:</b> Fotos, números e conversas são confidenciais. É proibido tirar prints, gravar, partilhar ou publicar fotos do catálogo.</p>
-<p><b>3. Acesso ao catálogo:</b> O acesso é pessoal, depois de pedido, pagamento e aprovação da administração. Quem partilhar o acesso perde a entrada sem reembolso.</p>
+<p><b>3. Acesso ao catálogo:</b> O acesso é pessoal, depois de enviar o comprovativo do pagamento e aprovação da administração. Quem partilhar o acesso perde a entrada sem reembolso.</p>
 <p><b>4. Pagamentos e marcações:</b> Valores, local e horário são combinados apenas com a agência. A marcação só fica confirmada depois da confirmação da agência.</p>
 <p><b>5. Respeito:</b> É proibido insultar, ameaçar, forçar ou desrespeitar modelos e clientes. Quem desrespeitar é bloqueado.</p>
 <p><b>6. Modelos:</b> As modelos usam nome artístico e rosto desfocado para proteção. Nenhuma modelo é obrigada a aceitar marcação. Para fazer parte da agência é obrigatório fazer o teste e ser aprovada.</p>
@@ -142,7 +142,7 @@ footer p{margin:4px 0;font-size:13px}
 <button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
 <p id="adMsg"></p>
 </div>
-<h3>👥 Pedidos de cadastro dos clientes</h3><div id="pedidos"></div>
+<h3>👥 Comprovativos e pedidos dos clientes</h3><div id="pedidos"></div>
 <h3>💃 Cadastros das modelos</h3><div id="cadastros"></div>
 </div>
 </section>
@@ -221,10 +221,10 @@ return fotos.map(function(f){return '<img src="'+f+'">';}).join('')+videoHTML(m.
 async function pedirAcesso(){
 try{
 const tel=pTel.value.replace(/\D/g,'');
-if(!tel||!pFoto.files[0]){pMsg.textContent='Escreve o número e escolhe a foto.';return;}
+if(!tel||!pFoto.files[0]){pMsg.textContent='Escreve o teu número e envia o comprovativo do pagamento.';return;}
 const foto=await lerFoto(pFoto.files[0],false);
 await db.collection('pedidos').doc(tel).set({nome:pNome.value,tel:tel,foto:foto,estado:'pendente'});
-pMsg.textContent='✅ Enviado! Aguarda a aprovação do administrador.';
+pMsg.textContent='✅ Comprovativo enviado! Aguarda a aprovação da agência.';
 }catch(e){pMsg.textContent='Erro: '+e.message;}
 }
 async function verificarAcesso(){
@@ -280,7 +280,7 @@ const p=await db.collection('pedidos').get();
 let html='';
 p.forEach(function(d){
 const v=d.data();
-html+='<div class="card"><img src="'+v.foto+'"><div>'+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div></div>';
+html+='<div class="card"><img src="'+v.foto+'"><div>Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div></div>';
 });
 pedidos.innerHTML=html||'Sem pedidos de clientes';
 const c=await db.collection('cadastros').get();
