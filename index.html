@@ -64,5 +64,60 @@ auth.createUserWithEmailAndPassword(email.value,senha.value)
 }
 auth.onAuthStateChanged(user=>{if(user)verificar(user);});
 </script>
+<style>
+#loginBox{display:none}
+#home{font-family:Arial,sans-serif;color:#fff;text-align:center;padding:20px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url('sheyla1.jpg.jpg') center/cover;min-height:100vh;box-sizing:border-box}
+#home h1{font-size:42px;margin:60px 0 10px}
+#home h1 span{color:#e91e63}
+#home p{font-size:18px}
+.btn{display:inline-block;background:#e91e63;color:#fff;border:0;padding:16px 34px;border-radius:30px;font-size:18px;font-weight:bold;margin:10px;cursor:pointer;text-decoration:none}
+.btn2{background:#25d366}
+#pagamento{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);color:#fff;z-index:99;text-align:center;padding:40px 20px;font-family:Arial,sans-serif;overflow:auto}
+#pagamento .caixa{background:#1c1c1c;max-width:420px;margin:auto;padding:30px;border-radius:20px}
+#pagamento .preco{font-size:40px;color:#e91e63;font-weight:bold}
+#pagamento .num{font-size:24px;font-weight:bold;background:#333;padding:14px;border-radius:12px;margin:12px 0}
+.fechar{background:none;border:0;color:#fff;font-size:26px;float:right;cursor:pointer}
+</style>
+
+<div id="home">
+<h1>Agência <span>Boas e Limpas</span></h1>
+<p>Modelos verificadas, com discrição e segurança.</p>
+<button class="btn" onclick="abrirCatalogo()">Ver Catálogo</button>
+<a class="btn btn2" href="https://wa.me/258878872648" target="_blank">Falar no WhatsApp</a>
+</div>
+
+<div id="pagamento">
+<div class="caixa">
+<button class="fechar" onclick="document.getElementById('pagamento').style.display='none'">✕</button>
+<h2>Acesso ao Catálogo</h2>
+<div class="preco">1000 MT</div>
+<p>Paga por um dos números:</p>
+<p>e-Mola</p><div class="num">87 887 2648</div>
+<p>M-Pesa</p><div class="num">84 371 2358</div>
+<p>Depois envia o comprovativo para o WhatsApp <b>87 887 2648</b> e activamos o teu acesso.</p>
+<a class="btn btn2" href="https://wa.me/258878872648?text=Ola,%20ja%20paguei%20os%201000%20MT%20do%20catalogo.%20Segue%20o%20comprovativo." target="_blank">Enviar Comprovativo</a>
+</div>
+</div>
+
+<script>
+var tentou=false;
+function abrirCatalogo(){
+  var c=document.getElementById('catalogo');
+  if(c.style.display=='block'){c.scrollIntoView();return;}
+  if(tentou){document.getElementById('pagamento').style.display='block';return;}
+  document.getElementById('loginBox').style.display='block';
+}
+new MutationObserver(function(){
+  if(document.getElementById('msg').innerText.indexOf('pagamento')>-1){
+    tentou=true;
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('pagamento').style.display='block';
+  }
+}).observe(document.getElementById('msg'),{childList:true,characterData:true,subtree:true});
+new MutationObserver(function(){
+  var c=document.getElementById('catalogo');
+  if(c.style.display=='block'){document.getElementById('home').style.display='none';window.scrollTo(0,0);}
+}).observe(document.getElementById('catalogo'),{attributes:true,attributeFilter:['style']});
+</script>
 </body>
 </html>
