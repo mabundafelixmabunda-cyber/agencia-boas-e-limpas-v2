@@ -6,9 +6,12 @@
 <title>Boas e Limpas</title>
 <style>
 body{font-family:Arial;margin:0;color:#333;background:linear-gradient(rgba(60,0,35,.72),rgba(60,0,35,.72)),url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600') center/cover fixed}
-header{background:rgba(214,51,132,.88);color:white;padding:20px;text-align:center}
-nav{background:rgba(166,30,94,.92);padding:10px;text-align:center}
-nav a{color:white;margin:8px;text-decoration:none;font-weight:bold;cursor:pointer}
+header{background:rgba(166,30,94,.92);color:white;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:14px}
+header img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid gold}
+header h1{margin:0;font-family:Georgia,serif;font-style:italic;font-size:38px;letter-spacing:1px;background:linear-gradient(gold,#fff0f6,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+header p{margin:0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#ffd6e8}
+nav{background:rgba(120,10,65,.92);padding:7px;text-align:center}
+nav a{color:white;margin:0 8px;text-decoration:none;font-weight:bold;cursor:pointer;font-size:15px}
 section{padding:25px;max-width:900px;margin:auto}
 .card{background:rgba(255,255,255,.93);border-radius:15px;padding:15px;margin:15px 0;box-shadow:0 2px 12px rgba(0,0,0,.45)}
 .card img,.card video,.card iframe{width:100%;border-radius:12px;margin:5px 0}
@@ -20,15 +23,22 @@ input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 .hero h2{color:#d63384;font-size:34px}
 h2{color:white;text-shadow:0 2px 6px black}
 .card h2,.card h3{color:#d63384;text-shadow:none}
-footer{background:rgba(166,30,94,.94);color:white;text-align:center;padding:25px;margin-top:30px}
-footer a{color:white;font-weight:bold;text-decoration:none}
-.icone{width:24px;height:24px;vertical-align:middle;margin-right:8px}
+footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;margin-top:30px}
+footer p{margin:4px 0;font-size:13px}
+.contactos{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:7px 0}
+.contactos a{color:white;text-decoration:none;font-weight:bold;padding:8px 15px;border-radius:25px;display:inline-flex;align-items:center;gap:7px;font-size:15px}
+.wa{background:#25D366}
+.tg{background:#229ED9}
+.icone{width:20px;height:20px}
 #idadeBox{position:fixed;inset:0;background:rgba(0,0,0,.85);color:white;display:flex;align-items:center;justify-content:center;z-index:99;text-align:center}
 </style>
 </head>
 <body>
 <div id="idadeBox"><div><h2>🔞 Tens mais de 18 anos?</h2><button class="btn" onclick="idadeBox.style.display='none'">Sim, tenho +18</button></div></div>
-<header><h1>💖 Boas e Limpas</h1><p>Agência de modelos</p></header>
+<header>
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200">
+<div><h1>Boas e Limpas</h1><p>Agência de modelos</p></div>
+</header>
 <nav>
 <a onclick="abrir('sobre')">Início</a>
 <a onclick="abrir('catalogo')">Catálogo</a>
@@ -104,9 +114,11 @@ footer a{color:white;font-weight:bold;text-decoration:none}
 </section>
 <section id="contacto" class="pagina hidden">
 <h2>Contacto da agência</h2>
-<a href="https://wa.me/258878872648"><button class="btn"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">87 887 2648</button></a>
-<a href="https://wa.me/258843712358"><button class="btn"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">84 371 2358</button></a>
-<a href="https://t.me/+lzT5y7tRSBkwZDg0"><button class="btn"><img class="icone" src="https://cdn.simpleicons.org/telegram/white">Canal do Telegram</button></a>
+<div class="contactos">
+<a class="wa" href="https://wa.me/258878872648"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">87 887 2648</a>
+<a class="wa" href="https://wa.me/258843712358"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">84 371 2358</a>
+<a class="tg" href="https://t.me/+lzT5y7tRSBkwZDg0"><img class="icone" src="https://cdn.simpleicons.org/telegram/white">Telegram</a>
+</div>
 </section>
 <section id="admin" class="pagina hidden">
 <h2>Painel Administrador</h2>
@@ -134,12 +146,12 @@ footer a{color:white;font-weight:bold;text-decoration:none}
 </div>
 </section>
 <footer>
-<h3>💖 Boas e Limpas</h3>
-<p>WhatsApp da agência:</p>
-<p><a href="https://wa.me/258878872648"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">87 887 2648</a></p>
-<p><a href="https://wa.me/258843712358"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">84 371 2358</a></p>
-<p><a href="https://t.me/+lzT5y7tRSBkwZDg0"><img class="icone" src="https://cdn.simpleicons.org/telegram/white">Canal do Telegram</a></p>
-<p>Só para maiores de 18 anos 🔞</p>
+<p><b>Boas e Limpas</b> • Só para maiores de 18 anos 🔞</p>
+<div class="contactos">
+<a class="wa" href="https://wa.me/258878872648"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">87 887 2648</a>
+<a class="wa" href="https://wa.me/258843712358"><img class="icone" src="https://cdn.simpleicons.org/whatsapp/white">84 371 2358</a>
+<a class="tg" href="https://t.me/+lzT5y7tRSBkwZDg0"><img class="icone" src="https://cdn.simpleicons.org/telegram/white">Canal Telegram</a>
+</div>
 </footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
