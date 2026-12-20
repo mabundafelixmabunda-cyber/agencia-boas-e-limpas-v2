@@ -138,10 +138,13 @@ footer p{margin:4px 0;font-size:13px}
 <input id="adCidade" placeholder="Cidade">
 <label>Várias fotos:</label>
 <input id="adFotos" type="file" accept="image/*" multiple>
-<input id="adVideo" placeholder="Link do vídeo, YouTube ou mp4, opcional">
+<label>Vídeo:</label>
+<input id="adVideo" type="file" accept="video/mp4">
 <button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
 <p id="adMsg"></p>
 </div>
+<h3>Pedidos de Acesso de Clientes</h3>
+<div id="pedidosClientes"></div> 
 <h3>👥 Comprovativos e pedidos dos clientes</h3><div id="pedidos"></div>
 <h3>💃 Cadastros das modelos</h3><div id="cadastros"></div>
 </div>
@@ -233,6 +236,24 @@ const d=await db.collection('pedidos').doc(tel).get();
 if(d.exists&&d.data().estado==='aprovado'){localStorage.acesso=tel;abrirCatalogo();}
 else{pMsg.textContent='⏳ Ainda não aprovado. Aguarda ou fala connosco.';}
 }
+async function mostrarPedidos(){
+  const s = await db.collection('pedidos').get();
+  let div = document.getElementById('pedidosClientes');
+  if(!div) return;
+  div.innerHTML = '';
+  s.forEach(d => {
+    let p = d.data();
+    div.innerHTML += `<div><b>${p.nome}</b> - ${p.cidade}<br>WhatsApp: ${d.id}<br>Estado: ${p.estado}<br><button onclick="aceitarCliente('${d.id}')">Aceitar</button> <button onclick="recusarCliente('${d.id}')">Recusar</button></div>`;
+  });
+}
+async function aceitarCliente(tel){
+  await db.collection('pedidos').doc(tel).update({estado: 'aprovado'});
+  mostrarPedidos();
+}
+async function recusarCliente(tel){
+  await db.collection('pedidos').doc(tel).delete();
+  mostrarPedidos();
+}  
 async function abrirCatalogo(){
 bloqueio.classList.add('hidden');
 filtros.classList.remove('hidden');
@@ -302,6 +323,7 @@ await db.collection('cadastros').doc(id).delete();
 carregarAdmin();
 }
 if(localStorage.acesso){abrirCatalogo();}
+mostrarPedidos();
 </script>
 </body>
 </html>
