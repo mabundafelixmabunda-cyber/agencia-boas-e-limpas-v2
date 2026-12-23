@@ -221,6 +221,14 @@ function fotosHTML(m){
 const fotos=m.fotos||(m.foto?[m.foto]:[]);
 return fotos.map(function(f){return '<img src="'+f+'">';}).join('')+videoHTML(m.video);
 }
+const pTel = document.getElementById('pTel');
+const pFoto = document.getElementById('pFoto');
+const pNome = document.getElementById('pNome');
+const pMsg = document.getElementById('pMsg');
+const pTel2 = document.getElementById('pTel2');
+const bloqueio = document.getElementById('bloqueio');
+const filtros = document.getElementById('filtros');
+  
 async function pedirAcesso(){
 try{
 const tel=pTel.value.replace(/\D/g,'');
