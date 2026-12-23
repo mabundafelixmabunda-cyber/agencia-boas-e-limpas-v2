@@ -281,13 +281,13 @@ if(!mFotos.files.length){mMsg.textContent='Escolhe pelo menos uma foto.';return;
 try{
 mMsg.textContent='A enviar...';
 const fotos=await lerFotos(mFotos,true);
-await db.collection('cadastros').add({nome:mNome.value,genero:mGenero.value,idade:mIdade.value,tel:mTel.value,cidade:mCidade.value,fotos:fotos,video:mVideo.value,estado:'pendente'});
+await addDoc(collection(db,"cadastros"),{nome: mNome.value, idade: mIdade.value, fotos: fotos}));
 mMsg.textContent='✅ Cadastro enviado! Aguarda o contacto da agência para fazeres o TESTE.';
 }catch(e){mMsg.textContent='Erro: '+e.message;}
 }
 async function login(){
 try{
-await auth.signInWithEmailAndPassword(aEmail.value,aPass.value);
+await signInWithEmailAndPassword(auth, aEmail.value, aPass.value);
 loginBox.classList.add('hidden');
 adminBox.classList.remove('hidden');
 carregarAdmin();
@@ -298,19 +298,19 @@ if(!adFotos.files.length){adMsg.textContent='Escolhe pelo menos uma foto.';retur
 try{
 adMsg.textContent='A adicionar...';
 const fotos=await lerFotos(adFotos,true);
-await db.collection('modelos').add({nome:adNome.value,genero:adGenero.value,idade:adIdade.value,tel:adTel.value,cidade:adCidade.value,fotos:fotos,video:adVideo.value});
+await addDoc(collection(db,"modelos"),{nome:adNome.value,genero:adGenero.value,idade:adIdade.value,tel:adTel.value,cidade:adCidade.value,fotos:fotos,video:adVideo.value});
 adMsg.textContent='✅ Modelo adicionada ao catálogo!';
 }catch(e){adMsg.textContent='Erro: '+e.message;}
 }
 async function carregarAdmin(){
-const p=await db.collection('pedidos').get();
+const p=await getDocs(collection(db,"pedidos"));
 let html='';
 p.forEach(function(d){
 const v=d.data();
 html+='<div class="card"><img src="'+v.foto+'"><div>Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div></div>';
 });
 pedidos.innerHTML=html||'Sem pedidos de clientes';
-const c=await db.collection('cadastros').get();
+const c=await getDocs(collection(db,"cadastros"));
 html='';
 c.forEach(function(d){
 const v=d.data();
@@ -319,14 +319,13 @@ html+='<div class="card">'+fotosHTML(v)+'<div>'+v.nome+' - '+v.genero+' - '+v.te
 cadastros.innerHTML=html||'Sem cadastros de modelos';
 }
 async function aprovarPedido(id){
-await db.collection('pedidos').doc(id).update({estado:'aprovado'});
+await updateDoc(doc(db,"pedidos",id),{status:'aprovado'}));
 carregarAdmin();
 }
 async function aprovarModelo(id){
-const d=await db.collection('cadastros').doc(id).get();
-await db.collection('modelos').add(d.data());
-await db.collection('cadastros').doc(id).delete();
-carregarAdmin();
+const d=await getDoc(doc(db,"cadastros",id));
+await addDoc(collection(db,"modelos"), d.data());
+await deleteDoc(doc(db,"cadastros",id));
 }
 if(localStorage.acesso){abrirCatalogo();}
 mostrarPedidos();
