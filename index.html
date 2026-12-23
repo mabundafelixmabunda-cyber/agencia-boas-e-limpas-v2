@@ -264,17 +264,28 @@ async function recusarCliente(tel){
   mostrarPedidos();
 }
 const s=await getDocs(collection(db,"modelos"));
-modelos=s.docs.map(function(d){return d.data()});  
+modelos=s.docs.map(function(d){return {id:d.id, ...d.data()}
 mostrar('todos');
 }
 function mostrar(g){
 let html='';
 modelos.forEach(function(m){
 if(g==='todos'||m.genero===g){
-html+='<div class="card">'+fotosHTML(m)+'<div><b>'+m.nome+'</b><br>'+m.genero+' • '+m.idade+' anos<br>'+(m.cidade||'')+'</div></div>';
+html+='<div class="card">'+fotosHTML(m)+'<div><b>'+m.nome+'</b><br>'+m.genero+' • '+m.idade+' anos<br>'+(m.cidade||'')+'<button onclick="editarModelo(\''+m.id+'\')">Editar</button><button onclick="apagarModelo(\''+m.id+'\')">Apagar</button></div></div>';
 }});
 lista.innerHTML=html||'<p>Ainda sem modelos.</p>';
 }
+async function apagarModelo(id){
+if(!confirm("Apagar esta modelo?")) return;
+await deleteDoc(doc(db,"modelos",id));
+location.reload();
+}
+async function editarModelo(id){
+let novoNome=prompt("Nova legenda / nome:");
+if(!novoNome) return;
+await updateDoc(doc(db,"modelos",id), {nome:novoNome});
+location.reload();
+}  
 async function cadastrarModelo(){
 if(+mIdade.value<18){mMsg.textContent='Só maiores de 18 anos.';return;}
 if(!mFotos.files.length){mMsg.textContent='Escolhe pelo menos uma foto.';return;}
