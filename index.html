@@ -255,18 +255,16 @@ async function mostrarPedidos(){
   });
 }
 async function aceitarCliente(tel){
-  await db.collection('pedidos').doc(tel).update({estado: 'aprovado'});
+  await updateDoc(doc(db,"pedidos",tel), {estado:"aprovado"});
   mostrarPedidos();
 }
+
 async function recusarCliente(tel){
-  await db.collection('pedidos').doc(tel).delete();
+  await updateDoc(doc(db,"pedidos",tel), {estado:"recusado"});
   mostrarPedidos();
-}  
-async function abrirCatalogo(){
-bloqueio.classList.add('hidden');
-filtros.classList.remove('hidden');
-const s=await db.collection('modelos').get();
-modelos=s.docs.map(function(d){return d.data();});
+}
+const s=await getDocs(collection(db,"modelos"));
+modelos=s.docs.map(function(d){return d.data()});  
 mostrar('todos');
 }
 function mostrar(g){
