@@ -57,7 +57,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <a onclick="abrir('admin')">Painel Administrador</a>
 </nav>
 
-<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button></div></section>
+<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button><br><br><p style="margin:0;font-weight:bold;color:#ffd6e8">💬 Fala connosco no WhatsApp:</p><div class="contactos"><a class="wa" href="https://wa.me/258878872648">📱 87 887 2648</a><a class="wa" href="https://wa.me/258843712358">📱 84 371 2358</a></div></div></section>
 
 <section id="catalogo" class="pagina hidden">
 <h2>Catálogo</h2>
@@ -127,8 +127,11 @@ Paga 1000 MT para um dos números acima
 <button class="btn" onclick="login()">Entrar</button>
 </div>
 <div id="adminBox" class="hidden">
+<h3>📸 1. Catálogo no Admin - em cima</h3>
+<div id="listaAdmin"></div>
+<br>
 <div class="card">
-<h3>➕ Adicionar modelo ao catálogo</h3>
+<h3>➕ 2. Registar nova garota - no meio</h3>
 <input id="adNome" placeholder="Nome artístico">
 <select id="adGenero"><option>Feminino</option><option>Masculino</option></select>
 <input id="adIdade" type="number" placeholder="Idade">
@@ -142,10 +145,8 @@ Paga 1000 MT para um dos números acima
 <button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
 <p id="adMsg"></p>
 </div>
-<h3>📸 Catálogo no Admin</h3>
-<div id="listaAdmin"></div>
-<h3>👥 Pedidos dos clientes</h3><div id="pedidos"></div>
-<h3>💃 Cadastros das modelos</h3><div id="cadastros"></div>
+<h3>👥 3. Pedidos dos clientes - em baixo</h3><div id="pedidos"></div>
+<h3>💃 4. Cadastros das modelos - em baixo</h3><div id="cadastros"></div>
 </div>
 </section>
 <footer><p><b>Boas e Limpas</b> • Só para maiores de 18 anos</p></footer>
