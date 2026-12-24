@@ -130,6 +130,26 @@ footer p{margin:4px 0;font-size:13px}
 </div>
 <div id="adminBox" class="hidden">
 <div class="card">
+<h3>Gerir Catálogo</h3>
+<input id="tituloItem" placeholder="Nome do produto">
+<input id="precoItem" placeholder="Preço">
+<button class="btn" onclick="guardarItem()">Guardarasync function mostrarCatalogoAdmin(){
+  let div = document.getElementById('listaAdmin');
+  if(!div) return;
+  let s = await db.collection('catalogo').get();
+  div.innerHTML = '';
+  s.forEach(d => {
+    let p = d.data();
+    div.innerHTML += `<div class="card">
+      <b>${p.titulo}</b><p>${p.preco}</p>
+      <button class="btn" onclick="editarItem('${d.id}')">Editar</button>
+      <button class="btn" onclick="apagarItem('${d.id}')">Apagar</button>
+    </div>`;
+  });
+}</button>
+<div id="listaAdmin"></div>
+</div>
+<div class="card">
 <h3>➕ Adicionar modelo ao catálogo</h3>
 <input id="adNome" placeholder="Nome artístico">
 <select id="adGenero"><option>Feminino</option><option>Masculino</option></select>
@@ -242,7 +262,8 @@ pMsg.textContent='✅ Comprovativo enviado! Aguarda a aprovação da agência.';
 async function verificarAcesso(){
 const tel=pTel2.value.replace(/\D/g,'');
 const d=await db.collection('pedidos').doc(tel).get();
-if(d.exists&&d.data().estado==='aprovado'){localStorage.acesso=tel;abrirCatalogo();}
+if(d.exists&&d.data().estado==='aprovado'){localStorage.acesso=tel;
+abrirCatalogo();}
 else{pMsg.textContent='⏳ Ainda não aprovado. Aguarda ou fala connosco.';}
 }
 async function mostrarPedidos(){
