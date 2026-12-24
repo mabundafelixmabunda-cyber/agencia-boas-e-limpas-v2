@@ -18,6 +18,7 @@ section{padding:20px;max-width:900px;margin:auto}
 .card iframe{height:320px;border:0}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 .btn{background:#d63384;color:white;border:0;padding:12px 20px;border-radius:25px;margin:7px;cursor:pointer;font-weight:bold}
+.btnWa{background:#25D366;color:white;border:0;padding:12px 20px;border-radius:25px;margin:7px;cursor:pointer;font-weight:bold;display:inline-block;text-decoration:none}
 .hidden{display:none}
 .hero{max-width:620px;margin:35px auto;text-align:center;background:rgba(20,0,15,.58);color:white;border:1px solid rgba(255,215,0,.65);border-radius:18px;padding:20px}
 .hero h2{color:#ffb3d9}
@@ -29,7 +30,6 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 .contactos a{color:white;text-decoration:none;font-weight:bold;padding:8px 15px;border-radius:25px}
 .wa{background:#25D366}.tg{background:#229ED9}
 #idadeBox{position:fixed;inset:0;background:rgba(0,0,0,.85);color:white;display:flex;align-items:center;justify-content:center;z-index:99;text-align:center}
-/* CATÁLOGO MAIS PEQUENO E COMPACTO */
 #lista, #listaAdmin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 #lista .card, #listaAdmin .card{padding:8px;margin:0;font-size:13px;text-align:center}
 #lista .card img, #listaAdmin .card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin:0 0 5px 0}
@@ -65,6 +65,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <p id="pMsg"></p>
 </div>
 <div id="filtros" class="hidden">
+<input id="busca" placeholder="🔍 Pesquisar por nome, cidade, província ou serviço..." oninput="filtrarBusca()">
 <button class="btn" onclick="mostrar('todos')">Todos</button>
 <button class="btn" onclick="mostrar('Feminino')">Feminino</button>
 <button class="btn" onclick="mostrar('Masculino')">Masculino</button>
@@ -150,6 +151,8 @@ appId:"1:826424489077:web:367d7009d5c18f7595743c"
 const db=firebase.firestore();
 const auth=firebase.auth();
 let modelos=[];
+let filtroAtual='todos';
+let buscaAtual='';
 function lerFoto(f,proteger){
 return new Promise((res,rej)=>{
 const img=new Image();
@@ -211,28 +214,37 @@ const s=await db.collection('modelos').get();
 modelos=s.docs.map(d=>({id:d.id,...d.data()}));
 mostrar('todos');
 }
+function filtrarBusca(){
+buscaAtual=busca.value.toLowerCase();
+mostrar(filtroAtual);
+}
 function mostrar(g){
+filtroAtual=g;
 let html='';
 modelos.forEach(m=>{
-if(g==='todos'||m.genero===g){
+if(g!=='todos' && m.genero!==g) return;
+let texto=((m.nome||'')+' '+(m.cidade||'')+' '+(m.provincia||'')+' '+(m.servicos||'')).toLowerCase();
+if(buscaAtual && !texto.includes(buscaAtual)) return;
 let fotoPrincipal=(m.fotos&&m.fotos[0])||m.foto||'';
 html+='<div class="card" onclick="abrirModelo(\''+m.id+'\')" style="cursor:pointer">'
 +'<img src="'+fotoPrincipal+'">'
 +'<b>'+m.nome+'</b><br>'+m.idade+' anos • '+(m.cidade||'')+'<br>'
 +'<button class="btn">Ver perfil</button></div>';
-}});
-lista.innerHTML=html||'<p>Ainda sem modelos.</p>';
+});
+lista.innerHTML=html||'<p>Nenhuma modelo encontrada.</p>';
 }
 function abrirModelo(id){
 let m=modelos.find(x=>x.id===id);
 if(!m) return;
 abrir('detalhe');
+let msg=encodeURIComponent('Olá! Quero falar sobre a '+m.nome+' do catálogo Boas e Limpas.');
 detalheModelo.innerHTML='<div class="card">'
 +'<h3>'+m.nome+'</h3>'
 +'<p><b>Idade:</b> '+m.idade+'</p>'
 +'<p><b>Província / Cidade:</b> '+(m.provincia||'')+' - '+(m.cidade||'')+'</p>'
 +'<p><b>Serviços:</b> '+(m.servicos||'Não informado')+'</p>'
 +'<p><b>Descrição:</b><br>'+(m.descricao||'')+'</p>'
++'<a class="btnWa" href="https://wa.me/258878872648?text='+msg+'" target="_blank">💬 Falar no WhatsApp sobre ela</a>'
 +fotosHTML(m)
 +'</div>';
 }
@@ -276,7 +288,8 @@ html+='<div class="card"><img src="'+fotoPrincipal+'">'
 +'<b>Serviços:</b> '+(m.servicos||'')+'<br>'
 +(m.descricao||'')
 +'<br><button class="btn" onclick="editarModelo(\''+d.id+'\')">Editar</button>'
-+'<button class="btn" onclick="apagarModelo(\''+d.id+'\')">Apagar</button></div>';
++'<br><button class="btn" onclick="trocarFotos(\''+d.id+'\')">📸 Trocar Fotos</button>'
++'<br><button class="btn" onclick="apagarModelo(\''+d.id+'\')">Apagar</button></div>';
 });
 listaAdmin.innerHTML=html||'Sem modelos no catálogo';
 }
@@ -295,6 +308,21 @@ const video=prompt('Link do vídeo:',m.video||''); if(video===null) return;
 await db.collection('modelos').doc(id).update({nome:nome,genero:genero,idade:idade,provincia:provincia,cidade:cidade,tel:tel,servicos:servicos,descricao:descricao,video:video});
 alert('✅ Editado!');
 carregarAdmin();
+}
+function trocarFotos(id){
+let input=document.createElement('input');
+input.type='file';
+input.accept='image/*';
+input.multiple=true;
+input.onchange=async function(){
+if(!input.files.length) return;
+let fotos=[];
+for(const f of input.files) fotos.push(await lerFoto(f,true));
+await db.collection('modelos').doc(id).update({fotos:fotos});
+alert('✅ Fotos trocadas! A 1ª foto é a nova foto principal.');
+carregarAdmin();
+};
+input.click();
 }
 async function apagarModelo(id){
 if(!confirm('Apagar esta modelo do catálogo?')) return;
