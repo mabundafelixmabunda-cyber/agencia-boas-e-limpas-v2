@@ -42,7 +42,6 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 #pedidos .card, #cadastros .card{padding:8px;margin:0;font-size:12px;text-align:center}
 #pedidos .card img, #cadastros .card img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin:0 0 5px 0}
 #pedidos .btn, #cadastros .btn{padding:6px 8px;font-size:11px;margin:3px}
-/* FORMULÁRIO DE REGISTO MAIS PEQUENO */
 #formAdd, #formCadastro{max-width:620px;margin:15px auto;padding:12px}
 #formAdd input, #formAdd select, #formAdd textarea, #formCadastro input, #formCadastro select, #formCadastro textarea{padding:8px;margin:4px 0;font-size:13px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -432,7 +431,16 @@ if(v.dataAprovacao){
 let dias=Math.floor((Date.now()-v.dataAprovacao)/(1000*60*60*24));
 infoDias='<br>⏳ Dias usados: '+dias+' / 30';
 }
-html+='<div class="card"><img src="'+v.foto+'">Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+infoDias+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div>';
+let botoes='';
+if(v.estado==='aprovado'){
+botoes='<br><b style="color:green">✅ APROVADO</b><br><button class="btn" style="background:#888" onclick="removerAcesso(\''+d.id+'\')">🚫 Remover acesso</button>';
+}else if(v.estado==='expirado'){
+botoes='<br><b style="color:red">⏳ EXPIRADO</b><br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar outra vez</button>';
+}else{
+botoes='<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button>';
+}
+botoes+='<br><button class="btn" style="background:#999" onclick="apagarPedido(\''+d.id+'\')">🗑️ Apagar pedido</button>';
+html+='<div class="card"><img src="'+v.foto+'">Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+infoDias+botoes+'</div>';
 });
 pedidos.innerHTML=html||'Sem pedidos';
 const c=await db.collection('cadastros').get();
@@ -445,6 +453,16 @@ cadastros.innerHTML=html||'Sem cadastros';
 }
 async function aprovarPedido(id){
 await db.collection('pedidos').doc(id).update({estado:'aprovado',dataAprovacao:Date.now()});
+carregarAdmin();
+}
+async function removerAcesso(id){
+if(!confirm('Remover o acesso deste cliente?')) return;
+await db.collection('pedidos').doc(id).update({estado:'expirado'});
+carregarAdmin();
+}
+async function apagarPedido(id){
+if(!confirm('Apagar este pedido para sempre?')) return;
+await db.collection('pedidos').doc(id).delete();
 carregarAdmin();
 }
 async function aprovarModelo(id){
