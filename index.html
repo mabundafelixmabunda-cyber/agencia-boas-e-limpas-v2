@@ -23,6 +23,11 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0;box-sizing:border-box
 .hero{max-width:620px;margin:35px auto;text-align:center;background:rgba(20,0,15,.58);color:white;border:1px solid rgba(255,215,0,.65);border-radius:18px;padding:20px}
 .hero h2{color:#ffb3d9}
 .aviso{background:#fff3cd;border:2px solid #ffc107;color:#664d03;border-radius:12px;padding:14px;margin:10px 0;font-weight:bold;text-align:center}
+.pagamento{background:#e8f5e9;border:2px solid #25D366;border-radius:12px;padding:14px;margin:10px 0;text-align:center;color:#1b5e20;font-weight:bold}
+.logoMpesa{display:inline-block;background:#E60000;color:white;font-weight:900;font-style:italic;padding:6px 14px;border-radius:8px;font-size:20px;letter-spacing:1px;margin:5px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.logoEmola{display:inline-block;background:#FFD500;color:#000;font-weight:900;font-style:italic;padding:6px 14px;border-radius:8px;font-size:20px;letter-spacing:1px;margin:5px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.logoEmola span{color:#E60000}
+.numPag{font-size:22px;color:#000;background:white;padding:4px 12px;border-radius:20px;display:inline-block;margin:3px}
 h2{color:white;text-shadow:0 2px 6px black}
 .card h2,.card h3{color:#d63384;text-shadow:none}
 footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;margin-top:30px}
@@ -34,6 +39,10 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 #lista .card, #listaAdmin .card{padding:8px;margin:0;font-size:13px;text-align:center}
 #lista .card img, #listaAdmin .card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin:0 0 5px 0}
 #lista .btn, #listaAdmin .btn{padding:6px 10px;font-size:12px;margin:3px}
+#pedidos, #cadastros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#pedidos .card, #cadastros .card{padding:8px;margin:0;font-size:12px;text-align:center}
+#pedidos .card img, #cadastros .card img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin:0 0 5px 0}
+#pedidos .btn, #cadastros .btn{padding:6px 8px;font-size:11px;margin:3px}
 </style>
 </head>
 <body>
@@ -41,22 +50,31 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <header><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200"><div><h1>Boas e Limpas</h1><p>Agência de modelos</p></div></header>
 <nav>
 <a onclick="abrir('sobre')">Início</a>
-<a onclick="abrir('catalogo')">Catálogo</a>
+<a onclick="irCatalogo()">Catálogo</a>
 <a onclick="abrir('cadastro')">Cadastrar como modelo</a>
 <a onclick="abrir('termos')">Termos</a>
 <a onclick="abrir('contacto')">Contacto</a>
 <a onclick="abrir('admin')">Painel Administrador</a>
 </nav>
 
-<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="abrir('catalogo')">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button></div></section>
+<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button></div></section>
 
 <section id="catalogo" class="pagina hidden">
 <h2>Catálogo</h2>
 <div id="bloqueio" class="card">
 <h3>🔒 Pedir acesso</h3>
+<div class="aviso">💰 Acesso ao catálogo: <b>1000 MT</b><br>Válido por <b>30 dias</b></div>
+<div class="pagamento">
+<span class="logoMpesa">M-PESA</span><br>
+<span class="numPag">84 371 2358</span><br><br>
+<span class="logoEmola">e-<span>MOLA</span></span><br>
+<span class="numPag">87 887 2648</span><br><br>
+Paga 1000 MT para um dos números acima
+</div>
+<p>Depois de pagar, envia o comprovativo:</p>
 <input id="pNome" placeholder="O teu nome">
 <input id="pTel" placeholder="O teu número de telefone">
-<label>Comprovativo do pagamento:</label>
+<label>Comprovativo do pagamento de 1000 MT:</label>
 <input id="pFoto" type="file" accept="image/*">
 <button class="btn" onclick="pedirAcesso()">Enviar comprovativo</button>
 <hr>
@@ -65,6 +83,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <p id="pMsg"></p>
 </div>
 <div id="filtros" class="hidden">
+<p id="diasRestantes" style="color:#d63384;font-weight:bold"></p>
 <input id="busca" placeholder="🔍 Pesquisar por nome, cidade, província ou serviço..." oninput="filtrarBusca()">
 <button class="btn" onclick="mostrar('todos')">Todos</button>
 <button class="btn" onclick="mostrar('Feminino')">Feminino</button>
@@ -74,7 +93,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 </section>
 
 <section id="detalhe" class="pagina hidden">
-<button class="btn" onclick="abrir('catalogo')">⬅ Voltar ao catálogo</button>
+<button class="btn" onclick="irCatalogo()">⬅ Voltar ao catálogo</button>
 <div id="detalheModelo"></div>
 </section>
 
@@ -97,7 +116,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 </div>
 </section>
 
-<section id="termos" class="pagina hidden"><h2>Termos</h2><div class="card"><p>Só maiores de 18 anos. Privacidade e respeito obrigatórios. Acesso ao catálogo só depois de aprovação.</p></div></section>
+<section id="termos" class="pagina hidden"><h2>Termos</h2><div class="card"><p>Só maiores de 18 anos. Privacidade e respeito obrigatórios. Acesso ao catálogo: 1000 MT por 30 dias. Pagamento por M-PESA 84 371 2358 ou e-MOLA 87 887 2648. Depois de 30 dias o acesso expira.</p></div></section>
 <section id="contacto" class="pagina hidden"><h2>Contacto</h2><div class="contactos"><a class="wa" href="https://wa.me/258878872648">87 887 2648</a><a class="wa" href="https://wa.me/258843712358">84 371 2358</a><a class="tg" href="https://t.me/+lzT5y7tRSBkwZDg0">Telegram</a></div></section>
 
 <section id="admin" class="pagina hidden">
@@ -139,6 +158,12 @@ function abrir(id){
   document.querySelectorAll('.pagina').forEach(s=>s.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
   window.scrollTo(0,0);
+}
+function irCatalogo(){
+  abrir('catalogo');
+  if(localStorage.acesso){
+    verificarValidade(localStorage.acesso);
+  }
 }
 firebase.initializeApp({
 apiKey:"AIzaSyA_ic-jS88SVfewo-1Nc3KD3HqtzgRbusg",
@@ -198,14 +223,41 @@ const tel=pTel.value.replace(/\D/g,'');
 if(!tel||!pFoto.files[0]){pMsg.textContent='Escreve o número e envia o comprovativo.';return;}
 const foto=await lerFoto(pFoto.files[0],false);
 await db.collection('pedidos').doc(tel).set({nome:pNome.value,tel:tel,foto:foto,estado:'pendente'});
-pMsg.textContent='✅ Comprovativo enviado! Aguarda aprovação.';
+pMsg.textContent='✅ Comprovativo de 1000 MT enviado! Aguarda aprovação.';
 }catch(e){pMsg.textContent='Erro: '+e.message;}
+}
+async function verificarValidade(tel){
+const d=await db.collection('pedidos').doc(tel).get();
+if(!d.exists) return false;
+const v=d.data();
+if(v.estado!=='aprovado') return false;
+let diasPassados=0;
+if(v.dataAprovacao){
+diasPassados=Math.floor((Date.now()-v.dataAprovacao)/(1000*60*60*24));
+}
+if(diasPassados>=30){
+await db.collection('pedidos').doc(tel).update({estado:'expirado'});
+localStorage.removeItem('acesso');
+pMsg.textContent='⏳ O teu acesso de 30 dias expirou. Paga 1000 MT outra vez para renovar.';
+return false;
+}
+let diasRestantes=30-diasPassados;
+if(document.getElementById('diasRestantes')) diasRestantes.textContent='⏳ O teu acesso ainda tem '+diasRestantes+' dias. Expira em '+diasRestantes+' dias.';
+abrirCatalogo();
+return true;
 }
 async function verificarAcesso(){
 const tel=pTel2.value.replace(/\D/g,'');
 const d=await db.collection('pedidos').doc(tel).get();
-if(d.exists && d.data().estado==='aprovado'){localStorage.acesso=tel;abrirCatalogo();}
-else{pMsg.textContent='⏳ Ainda não aprovado.';}
+if(!d.exists){pMsg.textContent='⏳ Ainda não aprovado.';return;}
+if(d.data().estado==='aprovado'){
+localStorage.acesso=tel;
+verificarValidade(tel);
+}else if(d.data().estado==='expirado'){
+pMsg.textContent='⏳ O teu acesso de 30 dias expirou. Paga 1000 MT outra vez.';
+}else{
+pMsg.textContent='⏳ Ainda não aprovado.';
+}
 }
 async function abrirCatalogo(){
 bloqueio.classList.add('hidden');
@@ -335,7 +387,12 @@ const p=await db.collection('pedidos').get();
 let html='';
 p.forEach(d=>{
 const v=d.data();
-html+='<div class="card"><img src="'+v.foto+'">Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div>';
+let infoDias='';
+if(v.dataAprovacao){
+let dias=Math.floor((Date.now()-v.dataAprovacao)/(1000*60*60*24));
+infoDias='<br>⏳ Dias usados: '+dias+' / 30';
+}
+html+='<div class="card"><img src="'+v.foto+'">Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+infoDias+'<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button></div>';
 });
 pedidos.innerHTML=html||'Sem pedidos';
 const c=await db.collection('cadastros').get();
@@ -347,7 +404,7 @@ html+='<div class="card">'+fotosHTML(v)+v.nome+' - '+v.genero+' - '+v.tel+'<br><
 cadastros.innerHTML=html||'Sem cadastros';
 }
 async function aprovarPedido(id){
-await db.collection('pedidos').doc(id).update({estado:'aprovado'});
+await db.collection('pedidos').doc(id).update({estado:'aprovado',dataAprovacao:Date.now()});
 carregarAdmin();
 }
 async function aprovarModelo(id){
@@ -356,7 +413,7 @@ await db.collection('modelos').add(d.data());
 await db.collection('cadastros').doc(id).delete();
 carregarAdmin();
 }
-if(localStorage.acesso) abrirCatalogo();
+if(localStorage.acesso) verificarValidade(localStorage.acesso);
 </script>
 </body>
 </html>
