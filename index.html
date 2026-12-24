@@ -301,6 +301,7 @@ async function login(){
 try{
 await signInWithEmailAndPassword(auth, aEmail.value, aPass.value);
 isAdmin=true;
+mostrar('todos');
 loginBox.classList.add('hidden');
 adminBox.classList.remove('hidden');
 carregarAdmin();
