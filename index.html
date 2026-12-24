@@ -42,6 +42,11 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 #pedidos .card, #cadastros .card{padding:8px;margin:0;font-size:12px;text-align:center}
 #pedidos .card img, #cadastros .card img{width:100%;height:130px;object-fit:cover;border-radius:10px;margin:0 0 5px 0}
 #pedidos .btn, #cadastros .btn{padding:6px 8px;font-size:11px;margin:3px}
+/* FORMULÁRIO DE REGISTO MAIS PEQUENO */
+#formAdd, #formCadastro{max-width:620px;margin:15px auto;padding:12px}
+#formAdd input, #formAdd select, #formAdd textarea, #formCadastro input, #formCadastro select, #formCadastro textarea{padding:8px;margin:4px 0;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 input, .grid2 select{margin:4px 0}
 </style>
 </head>
 <body>
@@ -97,18 +102,21 @@ Paga 1000 MT para o número acima
 
 <section id="cadastro" class="pagina hidden">
 <h2>Cadastrar como modelo</h2>
-<div class="card">
+<div class="card" id="formCadastro">
 <div class="aviso">⚠️ Para fazer parte da agência tens de fazer um TESTE primeiro.</div>
+<div class="grid2">
 <input id="mNome" placeholder="Nome artístico" autocomplete="off">
 <select id="mGenero"><option>Feminino</option><option>Masculino</option></select>
 <input id="mIdade" type="number" placeholder="Idade">
 <input id="mTel" placeholder="Telefone / WhatsApp" autocomplete="off">
 <input id="mProvincia" placeholder="Província" autocomplete="off">
 <input id="mCidade" placeholder="Cidade" autocomplete="off">
+</div>
 <input id="mServicos" placeholder="Serviços ex: Acompanhante, Massagem" autocomplete="off">
 <textarea id="mDescricao" placeholder="Descrição"></textarea>
 <label>As tuas fotos:</label><input id="mFotos" type="file" accept="image/*" multiple>
-<input id="mVideo" placeholder="Link do vídeo, YouTube ou mp4, opcional" autocomplete="off">
+<label>Vídeo do computador / telemóvel (sem link):</label><input id="mVideoFile" type="file" accept="video/*">
+<input id="mVideo" placeholder="Ou link do vídeo YouTube, opcional" autocomplete="off">
 <button class="btn" onclick="cadastrarModelo()">Enviar cadastro</button>
 <p id="mMsg"></p>
 </div>
@@ -131,18 +139,21 @@ Paga 1000 MT para o número acima
 <h3>📸 1. Catálogo no Admin - em cima</h3>
 <div id="listaAdmin"></div>
 <br>
-<div class="card">
+<div class="card" id="formAdd">
 <h3>➕ 2. Registar nova garota - no meio</h3>
+<div class="grid2">
 <input id="adNome" placeholder="Nome artístico" autocomplete="off">
 <select id="adGenero"><option>Feminino</option><option>Masculino</option></select>
 <input id="adIdade" type="number" placeholder="Idade">
 <input id="adTel" placeholder="Telefone / WhatsApp" autocomplete="off">
 <input id="adProvincia" placeholder="Província" autocomplete="off">
 <input id="adCidade" placeholder="Cidade" autocomplete="off">
+</div>
 <input id="adServicos" placeholder="Serviços ex: Acompanhante, Massagem" autocomplete="off">
 <textarea id="adDescricao" placeholder="Descrição da modelo"></textarea>
 <label>Várias fotos: a 1ª foto será a foto principal</label><input id="adFotos" type="file" accept="image/*" multiple>
-<input id="adVideo" placeholder="Link do vídeo, opcional" autocomplete="off">
+<label>🎥 Vídeo do computador / telemóvel (sem link):</label><input id="adVideoFile" type="file" accept="video/*">
+<input id="adVideo" placeholder="Ou link do vídeo YouTube, opcional" autocomplete="off">
 <button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
 <p id="adMsg"></p>
 </div>
@@ -214,8 +225,17 @@ const fotos=[];
 for(const f of input.files) fotos.push(await lerFoto(f,proteger));
 return fotos;
 }
+function lerVideoFile(file){
+return new Promise((res,rej)=>{
+const r=new FileReader();
+r.onload=function(){res(r.result)};
+r.onerror=rej;
+r.readAsDataURL(file);
+});
+}
 function videoHTML(url){
 if(!url) return '';
+if(url.startsWith('data:video')) return '<video controls src="'+url+'"></video>';
 let id='';
 if(url.includes('youtube.com/watch')) id=new URL(url).searchParams.get('v');
 if(url.includes('youtu.be/')) id=url.split('youtu.be/')[1].split('?')[0];
@@ -322,7 +342,9 @@ if(!mFotos.files.length){mMsg.textContent='Escolhe pelo menos uma foto.';return;
 try{
 mMsg.textContent='A enviar...';
 const fotos=await lerFotos(mFotos,true);
-await db.collection('cadastros').add({nome:mNome.value,genero:mGenero.value,idade:mIdade.value,tel:mTel.value,provincia:mProvincia.value,cidade:mCidade.value,servicos:mServicos.value,descricao:mDescricao.value,fotos:fotos,video:mVideo.value});
+let video=mVideo.value;
+if(mVideoFile.files.length) video=await lerVideoFile(mVideoFile.files[0]);
+await db.collection('cadastros').add({nome:mNome.value,genero:mGenero.value,idade:mIdade.value,tel:mTel.value,provincia:mProvincia.value,cidade:mCidade.value,servicos:mServicos.value,descricao:mDescricao.value,fotos:fotos,video:video});
 mMsg.textContent='✅ Cadastro enviado!';
 }catch(e){mMsg.textContent='Erro: '+e.message;}
 }
@@ -339,7 +361,9 @@ if(!adFotos.files.length){adMsg.textContent='Escolhe pelo menos uma foto.';retur
 try{
 adMsg.textContent='A adicionar...';
 const fotos=await lerFotos(adFotos,true);
-await db.collection('modelos').add({nome:adNome.value,genero:adGenero.value,idade:adIdade.value,tel:adTel.value,provincia:adProvincia.value,cidade:adCidade.value,servicos:adServicos.value,descricao:adDescricao.value,fotos:fotos,video:adVideo.value});
+let video=adVideo.value;
+if(adVideoFile.files.length) video=await lerVideoFile(adVideoFile.files[0]);
+await db.collection('modelos').add({nome:adNome.value,genero:adGenero.value,idade:adIdade.value,tel:adTel.value,provincia:adProvincia.value,cidade:adCidade.value,servicos:adServicos.value,descricao:adDescricao.value,fotos:fotos,video:video});
 adMsg.textContent='✅ Modelo adicionada!';
 carregarAdmin();
 }catch(e){adMsg.textContent='Erro: '+e.message;}
