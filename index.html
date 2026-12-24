@@ -72,19 +72,20 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 Paga 1000 MT para um dos números acima
 </div>
 <p>Depois de pagar, envia o comprovativo:</p>
-<input id="pNome" placeholder="O teu nome">
-<input id="pTel" placeholder="O teu número de telefone">
+<input id="pNome" placeholder="O teu nome" autocomplete="off">
+<input id="pTel" placeholder="O teu número de telefone" autocomplete="off">
 <label>Comprovativo do pagamento de 1000 MT:</label>
 <input id="pFoto" type="file" accept="image/*">
 <button class="btn" onclick="pedirAcesso()">Enviar comprovativo</button>
 <hr>
-<input id="pTel2" placeholder="Já enviaste? Escreve o teu número">
+<input id="pTel2" placeholder="Já enviaste? Escreve o teu número" autocomplete="off">
 <button class="btn" onclick="verificarAcesso()">Verificar aprovação</button>
 <p id="pMsg"></p>
 </div>
 <div id="filtros" class="hidden">
 <p id="diasRestantes" style="color:#d63384;font-weight:bold"></p>
-<input id="busca" placeholder="🔍 Pesquisar por nome, cidade, província ou serviço..." oninput="filtrarBusca()">
+<input id="busca" placeholder="🔍 Pesquisar por nome, cidade, província ou serviço..." oninput="filtrarBusca()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<button class="btn" onclick="limparBusca()">❌ Limpar pesquisa</button><br>
 <button class="btn" onclick="mostrar('todos')">Todos</button>
 <button class="btn" onclick="mostrar('Feminino')">Feminino</button>
 <button class="btn" onclick="mostrar('Masculino')">Masculino</button>
@@ -101,16 +102,16 @@ Paga 1000 MT para um dos números acima
 <h2>Cadastrar como modelo</h2>
 <div class="card">
 <div class="aviso">⚠️ Para fazer parte da agência tens de fazer um TESTE primeiro.</div>
-<input id="mNome" placeholder="Nome artístico">
+<input id="mNome" placeholder="Nome artístico" autocomplete="off">
 <select id="mGenero"><option>Feminino</option><option>Masculino</option></select>
 <input id="mIdade" type="number" placeholder="Idade">
-<input id="mTel" placeholder="Telefone / WhatsApp">
-<input id="mProvincia" placeholder="Província">
-<input id="mCidade" placeholder="Cidade">
-<input id="mServicos" placeholder="Serviços ex: Acompanhante, Massagem">
+<input id="mTel" placeholder="Telefone / WhatsApp" autocomplete="off">
+<input id="mProvincia" placeholder="Província" autocomplete="off">
+<input id="mCidade" placeholder="Cidade" autocomplete="off">
+<input id="mServicos" placeholder="Serviços ex: Acompanhante, Massagem" autocomplete="off">
 <textarea id="mDescricao" placeholder="Descrição"></textarea>
 <label>As tuas fotos:</label><input id="mFotos" type="file" accept="image/*" multiple>
-<input id="mVideo" placeholder="Link do vídeo, YouTube ou mp4, opcional">
+<input id="mVideo" placeholder="Link do vídeo, YouTube ou mp4, opcional" autocomplete="off">
 <button class="btn" onclick="cadastrarModelo()">Enviar cadastro</button>
 <p id="mMsg"></p>
 </div>
@@ -122,8 +123,8 @@ Paga 1000 MT para um dos números acima
 <section id="admin" class="pagina hidden">
 <h2>Painel Administrador</h2>
 <div id="loginBox" class="card">
-<input id="aEmail" type="email" placeholder="Email">
-<input id="aPass" type="password" placeholder="Senha">
+<input id="aEmail" type="email" placeholder="Email" autocomplete="off">
+<input id="aPass" type="password" placeholder="Senha" autocomplete="off">
 <button class="btn" onclick="login()">Entrar</button>
 </div>
 <div id="adminBox" class="hidden">
@@ -132,16 +133,16 @@ Paga 1000 MT para um dos números acima
 <br>
 <div class="card">
 <h3>➕ 2. Registar nova garota - no meio</h3>
-<input id="adNome" placeholder="Nome artístico">
+<input id="adNome" placeholder="Nome artístico" autocomplete="off">
 <select id="adGenero"><option>Feminino</option><option>Masculino</option></select>
 <input id="adIdade" type="number" placeholder="Idade">
-<input id="adTel" placeholder="Telefone / WhatsApp">
-<input id="adProvincia" placeholder="Província">
-<input id="adCidade" placeholder="Cidade">
-<input id="adServicos" placeholder="Serviços ex: Acompanhante, Massagem">
+<input id="adTel" placeholder="Telefone / WhatsApp" autocomplete="off">
+<input id="adProvincia" placeholder="Província" autocomplete="off">
+<input id="adCidade" placeholder="Cidade" autocomplete="off">
+<input id="adServicos" placeholder="Serviços ex: Acompanhante, Massagem" autocomplete="off">
 <textarea id="adDescricao" placeholder="Descrição da modelo"></textarea>
 <label>Várias fotos: a 1ª foto será a foto principal</label><input id="adFotos" type="file" accept="image/*" multiple>
-<input id="adVideo" placeholder="Link do vídeo, opcional">
+<input id="adVideo" placeholder="Link do vídeo, opcional" autocomplete="off">
 <button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
 <p id="adMsg"></p>
 </div>
@@ -263,13 +264,20 @@ pMsg.textContent='⏳ Ainda não aprovado.';
 async function abrirCatalogo(){
 bloqueio.classList.add('hidden');
 filtros.classList.remove('hidden');
+busca.value='';
+buscaAtual='';
 const s=await db.collection('modelos').get();
 modelos=s.docs.map(d=>({id:d.id,...d.data()}));
 mostrar('todos');
 }
 function filtrarBusca(){
-buscaAtual=busca.value.toLowerCase();
+buscaAtual=busca.value.toLowerCase().trim();
 mostrar(filtroAtual);
+}
+function limparBusca(){
+busca.value='';
+buscaAtual='';
+mostrar('todos');
 }
 function mostrar(g){
 filtroAtual=g;
