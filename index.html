@@ -178,7 +178,7 @@ firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const auth=firebase.auth();
 let modelos=[];
-let isAdmin=true;
+let isAdmin=false;
 function lerFoto(f,proteger){
 return new Promise(function(res,rej){
 const img=new Image();
@@ -272,7 +272,7 @@ function mostrar(g){
 let html='';
 modelos.forEach(function(m){
 if(g==='todos'||m.genero===g){
-html+='<div class="card">'+fotosHTML(m)+'<div><b>'+m.nome+'</b><br>'+m.genero+' • '+m.idade+' anos<br>'+(m.cidade||'')+(true?'TESTE123<button onclick="editarModelo(\''+m.id+'\')">Editar</button><button onclick="apagarModelo(\''+m.id+'\')">Apagar</button>':'')+'</div></div>';
+html+='<div class="card">'+fotosHTML(m)+'<div><b>'+m.nome+'</b><br>'+m.genero+' • '+m.idade+' anos<br>'+(m.cidade||'')+(isAdmin?'<button onclick="editarModelo(\''+m.id+'\')">Editar</button><button onclick="apagarModelo(\''+m.id+'\')">Apagar</button>':'')+'</div></div>';
 }});
 lista.innerHTML=html||'<p>Ainda sem modelos.</p>';
 }
