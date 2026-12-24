@@ -24,7 +24,6 @@ input,select,textarea{width:100%;padding:12px;margin:7px 0;box-sizing:border-box
 .hero h2{color:#ffb3d9}
 .aviso{background:#fff3cd;border:2px solid #ffc107;color:#664d03;border-radius:12px;padding:14px;margin:10px 0;font-weight:bold;text-align:center}
 .pagamento{background:#e8f5e9;border:2px solid #25D366;border-radius:12px;padding:14px;margin:10px 0;text-align:center;color:#1b5e20;font-weight:bold}
-.logoMpesa{display:inline-block;background:#E60000;color:white;font-weight:900;font-style:italic;padding:6px 14px;border-radius:8px;font-size:20px;letter-spacing:1px;margin:5px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .logoEmola{display:inline-block;background:#FFD500;color:#000;font-weight:900;font-style:italic;padding:6px 14px;border-radius:8px;font-size:20px;letter-spacing:1px;margin:5px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .logoEmola span{color:#E60000}
 .numPag{font-size:22px;color:#000;background:white;padding:4px 12px;border-radius:20px;display:inline-block;margin:3px}
@@ -57,7 +56,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <a onclick="abrir('admin')">Painel Administrador</a>
 </nav>
 
-<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button><br><br><p style="margin:0;font-weight:bold;color:#ffd6e8">💬 Fala connosco no WhatsApp:</p><div class="contactos"><a class="wa" href="https://wa.me/258878872648">📱 87 887 2648</a><a class="wa" href="https://wa.me/258843712358">📱 84 371 2358</a></div></div></section>
+<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button><br><br><p style="margin:0;font-weight:bold;color:#ffd6e8">💬 Fala connosco no WhatsApp:</p><div class="contactos"><a class="wa" href="https://wa.me/258878872648">📱 87 887 2648</a></div></div></section>
 
 <section id="catalogo" class="pagina hidden">
 <h2>Catálogo</h2>
@@ -65,11 +64,9 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <h3>🔒 Pedir acesso</h3>
 <div class="aviso">💰 Acesso ao catálogo: <b>1000 MT</b><br>Válido por <b>30 dias</b></div>
 <div class="pagamento">
-<span class="logoMpesa">M-PESA</span><br>
-<span class="numPag">84 371 2358</span><br><br>
 <span class="logoEmola">e-<span>MOLA</span></span><br>
 <span class="numPag">87 887 2648</span><br><br>
-Paga 1000 MT para um dos números acima
+Paga 1000 MT para o número acima
 </div>
 <p>Depois de pagar, envia o comprovativo:</p>
 <input id="pNome" placeholder="O teu nome" autocomplete="off">
@@ -117,14 +114,17 @@ Paga 1000 MT para um dos números acima
 </div>
 </section>
 
-<section id="termos" class="pagina hidden"><h2>Termos</h2><div class="card"><p>Só maiores de 18 anos. Privacidade e respeito obrigatórios. Acesso ao catálogo: 1000 MT por 30 dias. Pagamento por M-PESA 84 371 2358 ou e-MOLA 87 887 2648. Depois de 30 dias o acesso expira.</p></div></section>
-<section id="contacto" class="pagina hidden"><h2>Contacto</h2><div class="contactos"><a class="wa" href="https://wa.me/258878872648">87 887 2648</a><a class="wa" href="https://wa.me/258843712358">84 371 2358</a><a class="tg" href="https://t.me/+lzT5y7tRSBkwZDg0">Telegram</a></div></section>
+<section id="termos" class="pagina hidden"><h2>Termos</h2><div class="card"><p>Só maiores de 18 anos. Privacidade e respeito obrigatórios. Acesso ao catálogo: 1000 MT por 30 dias. Pagamento por e-MOLA 87 887 2648. Depois de 30 dias o acesso expira.</p></div></section>
+<section id="contacto" class="pagina hidden"><h2>Contacto</h2><div class="contactos"><a class="wa" href="https://wa.me/258878872648">87 887 2648</a><a class="tg" href="https://t.me/+lzT5y7tRSBkwZDg0">Telegram</a></div></section>
 
 <section id="admin" class="pagina hidden">
 <h2>Painel Administrador</h2>
 <div id="loginBox" class="card">
 <input id="aEmail" type="email" placeholder="Email" autocomplete="off">
-<input id="aPass" type="password" placeholder="Senha" autocomplete="off">
+<div style="position:relative">
+<input id="aPass" type="password" placeholder="Senha" autocomplete="off" style="padding-right:50px">
+<button type="button" onclick="verSenha()" style="position:absolute;right:8px;top:12px;background:none;border:0;font-size:22px;cursor:pointer">👁️</button>
+</div>
 <button class="btn" onclick="login()">Entrar</button>
 </div>
 <div id="adminBox" class="hidden">
@@ -165,6 +165,13 @@ function irCatalogo(){
   abrir('catalogo');
   if(localStorage.acesso){
     verificarValidade(localStorage.acesso);
+  }
+}
+function verSenha(){
+  if(aPass.type==='password'){
+    aPass.type='text';
+  }else{
+    aPass.type='password';
   }
 }
 firebase.initializeApp({
