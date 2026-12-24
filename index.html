@@ -178,7 +178,7 @@ firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const auth=firebase.auth();
 let modelos=[];
-let isAdmin=false;  
+let isAdmin=true;
 function lerFoto(f,proteger){
 return new Promise(function(res,rej){
 const img=new Image();
