@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -16,11 +17,9 @@ section{padding:20px;max-width:900px;margin:auto}
 .card{background:rgba(255,255,255,.93);border-radius:15px;padding:15px;margin:15px 0;box-shadow:0 2px 12px rgba(0,0,0,.45)}
 .card img,.card video,.card iframe{width:100%;border-radius:12px;margin:5px 0}
 .card iframe{height:320px;border:0}
-/* Grelha de fotos pequenas no perfil */
 .galeria-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:12px}
 .galeria-mini img{width:100%;height:115px;object-fit:cover;border-radius:8px;margin:0;cursor:pointer;border:2px solid #f8bbd0;transition:transform .2s}
 .galeria-mini img:hover{transform:scale(1.04)}
-/* Modal para ampliar foto ao clicar */
 #fotoZoomBox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:15px;cursor:pointer}
 #fotoZoomBox img{max-width:95%;max-height:90vh;border-radius:10px}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
@@ -139,9 +138,9 @@ Paga 1000 MT para o número acima
 <input id="aEmail" type="email" placeholder="Email" autocomplete="off">
 <div style="position:relative">
 <input id="aPass" type="password" placeholder="Senha" autocomplete="off" style="padding-right:50px">
+<button type="button" onclick="verSenha()" style="position:absolute;right:8px;top:12px;background:none;border:0;font-size:22px;cursor:pointer">👁️</button>
+</div>
 Use o código com cuidado.
-👁️
-
 Entrar
 
 
@@ -505,6 +504,8 @@ if(localStorage.acesso) verificarValidade(localStorage.acesso);
 
 
 
+**Dica caso o site ainda abra o número antigo no navegador:** Depois de subir o novo `index.html` para o servidor, faça uma atualização forçada no navegador (`Ctrl + Shift + R` no computador ou limpe o cache / abra numa aba anónima no telemóvel) para que ele não carregue a versão antiga guardada na memória.
+
 <FollowUp>
-Se precisar de ajuda para **substituir este ficheiro no seu alojamento** ou quiser ajustar mais algum detalhe visual, é só dizer!
+Se notar mais alguma coisa que precise de ajuste — como o **tamanho das miniaturas** ou o **número do e-MOLA** — diga-me para eu acertar já!
 </FollowUp>
