@@ -42,7 +42,7 @@ small{color:#ccc}
 <small>Pressiona e segura na galeria para escolher várias. A primeira escolhida fica como principal.</small><br><br>
 <label>🎥 Vídeo - só 1</label>
 <input type="file" id="videoInput" accept="video/*">
-<label>WhatsApp</label><input id="whats" value="878872648">
+<label>WhatsApp</label><input id="whats" value="857310272">
 <button class="btn" onclick="salvar()">Guardar Modelo</button>
 <button class="btn btnEdit" onclick="cancelar()">Cancelar</button>
 </div></div>
@@ -53,7 +53,7 @@ small{color:#ccc}
 <script>
 let fotos=[],video="",editando=-1,admin=false;
 const $=id=>document.getElementById(id);
-function get(){let l=JSON.parse(localStorage.getItem('modelos')||'null');if(l)return l;return[{nome:'sheyla',idade:20,preco:'3000',local:'Maputo',whats:'878872648',fotos:['../sheyla1.jpg.jpg','../sheyla2.jpg.jpg','../sheyla3.jpg.jpg'],video:'../sheyla.mp4.mp4'}]}
+function get(){let l=JSON.parse(localStorage.getItem('modelos')||'null');if(l)return l;return[{nome:'sheyla',idade:20,preco:'3000',local:'Maputo',whats:'857310272',fotos:['../sheyla1.jpg.jpg','../sheyla2.jpg.jpg','../sheyla3.jpg.jpg'],video:'../sheyla.mp4.mp4'}]}
 function set(l){localStorage.setItem('modelos',JSON.stringify(l))}
 
 $('fotoInput').onchange=e=>{
@@ -76,7 +76,7 @@ function abrirAdmin(){
 function novaModelo(){
   editando=-1;fotos=[];video="";
   ['nome','idade','preco','local'].forEach(i=>$(i).value='');
-  $('whats').value='878872648';$('fotoInput').value='';$('videoInput').value='';
+  $('whats').value='857310272';$('fotoInput').value='';$('videoInput').value='';
   $('tituloForm').textContent='Nova Modelo';mostrarPreview();
   $('formAdd').style.display='block';
 }
@@ -84,7 +84,7 @@ function editar(i){
   let m=get()[i];editando=i;
   fotos=m.fotos||(m.foto?[m.foto]:[]);video=m.video||"";
   $('nome').value=m.nome;$('idade').value=m.idade;$('preco').value=m.preco;
-  $('local').value=m.local;$('whats').value=m.whats||'878872648';
+  $('local').value=m.local;$('whats').value=m.whats||'857310272';
   $('tituloForm').textContent='Editar: '+m.nome;
   mostrarPreview();$('formAdd').style.display='block';window.scrollTo(0,0);
   alert('Escolhe fotos novas para trocar. Se não escolheres, ficam as antigas.');
@@ -138,7 +138,7 @@ function mostrar(){
 
     <div class="info"><h3>${m.nome}, ${m.idade}</h3>
     <p>📍 ${m.local}</p><p>💰 ${m.preco} MT</p>
-    <button class="btn" onclick="window.open('https://wa.me/258${m.whats||'878872648'}')">WhatsApp</button>
+    <button class="btn" onclick="window.open('https://wa.me/258${m.whats||'857210272'}')">WhatsApp</button>
     ${admin?`<button class="btn btnEdit" onclick="editar(${i})">✏️ Editar fotos e vídeo</button>
     <button class="btn btn2" onclick="apagar(${i})">🗑️ Apagar</button>`:''}
     </div></div>`;
