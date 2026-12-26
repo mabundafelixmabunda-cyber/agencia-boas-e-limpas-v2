@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boas e Limpas</title>
 <style>
-body{font-family:Arial;margin:0;color:#333;background:linear-gradient(rgba(40,0,25,.38),rgba(40,0,25,.55)),url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1600') center/cover fixed}
+body{font-family:Arial;margin:0;color:#333;background:linear-gradient(rgba(40,0,25,.38),rgba(40,0,25,.55)),url('https://unsplash.com') center/cover fixed}
 header{background:rgba(166,30,94,.88);color:white;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:14px}
 header img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid gold}
 header h1{margin:0;font-family:Georgia,serif;font-style:italic;font-size:38px;background:linear-gradient(gold,#fff0f6,#ff8fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -16,10 +16,17 @@ section{padding:20px;max-width:900px;margin:auto}
 .card{background:rgba(255,255,255,.93);border-radius:15px;padding:15px;margin:15px 0;box-shadow:0 2px 12px rgba(0,0,0,.45)}
 .card img,.card video,.card iframe{width:100%;border-radius:12px;margin:5px 0}
 .card iframe{height:320px;border:0}
+/* Grelha de fotos pequenas no perfil */
+.galeria-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:12px}
+.galeria-mini img{width:100%;height:115px;object-fit:cover;border-radius:8px;margin:0;cursor:pointer;border:2px solid #f8bbd0;transition:transform .2s}
+.galeria-mini img:hover{transform:scale(1.04)}
+/* Modal para ampliar foto ao clicar */
+#fotoZoomBox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:15px;cursor:pointer}
+#fotoZoomBox img{max-width:95%;max-height:90vh;border-radius:10px}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
 .btn{background:#d63384;color:white;border:0;padding:12px 20px;border-radius:25px;margin:7px;cursor:pointer;font-weight:bold}
-.btnWa{background:#25D366;color:white;border:0;padding:12px 20px;border-radius:25px;margin:7px;cursor:pointer;font-weight:bold;display:inline-block;text-decoration:none}
-.hidden{display:none}
+.btnWa{background:#25D366;color:white;border:0;padding:12px 20px;border-radius:25px;margin:7px 0;cursor:pointer;font-weight:bold;display:inline-block;text-decoration:none}
+.hidden{display:none !important}
 .hero{max-width:620px;margin:35px auto;text-align:center;background:rgba(20,0,15,.58);color:white;border:1px solid rgba(255,215,0,.65);border-radius:18px;padding:20px}
 .hero h2{color:#ffb3d9}
 .aviso{background:#fff3cd;border:2px solid #ffc107;color:#664d03;border-radius:12px;padding:14px;margin:10px 0;font-weight:bold;text-align:center}
@@ -50,7 +57,9 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 </head>
 <body>
 <div id="idadeBox"><div><h2>🔞 Tens mais de 18 anos?</h2><button class="btn" onclick="idadeBox.style.display='none'">Sim, tenho +18</button></div></div>
-<header><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200"><div><h1>Boas e Limpas</h1><p>Agência de modelos</p></div></header>
+<div id="fotoZoomBox" class="hidden" onclick="this.classList.add('hidden')"><img id="fotoZoomImg" src=""></div>
+
+<header><img src="https://unsplash.com"><div><h1>Boas e Limpas</h1><p>Agência de modelos</p></div></header>
 <nav>
 <a onclick="abrir('sobre')">Início</a>
 <a onclick="irCatalogo()">Catálogo</a>
@@ -60,7 +69,7 @@ footer{background:rgba(40,0,25,.92);color:white;text-align:center;padding:10px;m
 <a onclick="abrir('admin')">Painel Administrador</a>
 </nav>
 
-<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button><br><br><p style="margin:0;font-weight:bold;color:#ffd6e8">💬 Fala connosco no WhatsApp:</p><div class="contactos"><a class="wa" href="https://wa.me/258857310272">📱 857210272</a></div></div></section>
+<section id="sobre" class="pagina"><div class="hero"><h2>Beleza, charme e discrição</h2><p>Modelos selecionadas e verificadas, com classe, respeito e total privacidade.</p><button class="btn" onclick="irCatalogo()">Quero ver o catálogo</button><button class="btn" onclick="abrir('cadastro')">Quero ser modelo</button><br><br><p style="margin:0;font-weight:bold;color:#ffd6e8">💬 Fala connosco no WhatsApp:</p><div class="contactos"><a class="wa" href="https://wa.me" target="_blank">📱 85 731 0272</a></div></div></section>
 
 <section id="catalogo" class="pagina hidden">
 <h2>Catálogo</h2>
@@ -122,7 +131,7 @@ Paga 1000 MT para o número acima
 </section>
 
 <section id="termos" class="pagina hidden"><h2>Termos</h2><div class="card"><p>Só maiores de 18 anos. Privacidade e respeito obrigatórios. Acesso ao catálogo: 1000 MT por 30 dias. Pagamento por e-MOLA 87 887 2648. Depois de 30 dias o acesso expira.</p></div></section>
-<section id="contacto" class="pagina hidden"><h2>Contacto</h2><div class="contactos"><a class="wa" href="https://wa.me/2588857310272">857310272</a><a class="tg" href="https://t.me/+lzT5y7tRSBkwZDg0">Telegram</a></div></section>
+<section id="contacto" class="pagina hidden"><h2>Contacto</h2><div class="contactos"><a class="wa" href="https://wa.me" target="_blank">85 731 0272</a><a class="tg" href="https://t.me" target="_blank">Telegram</a></div></section>
 
 <section id="admin" class="pagina hidden">
 <h2>Painel Administrador</h2>
@@ -130,63 +139,60 @@ Paga 1000 MT para o número acima
 <input id="aEmail" type="email" placeholder="Email" autocomplete="off">
 <div style="position:relative">
 <input id="aPass" type="password" placeholder="Senha" autocomplete="off" style="padding-right:50px">
-<button type="button" onclick="verSenha()" style="position:absolute;right:8px;top:12px;background:none;border:0;font-size:22px;cursor:pointer">👁️</button>
-</div>
-<button class="btn" onclick="login()">Entrar</button>
-</div>
-<div id="adminBox" class="hidden">
-<h3>📸 1. Catálogo no Admin - em cima</h3>
-<div id="listaAdmin"></div>
-<br>
-<div class="card" id="formAdd">
-<h3>➕ 2. Registar nova garota - no meio</h3>
-<div class="grid2">
-<input id="adNome" placeholder="Nome artístico" autocomplete="off">
-<select id="adGenero"><option>Feminino</option><option>Masculino</option></select>
-<input id="adIdade" type="number" placeholder="Idade">
-<input id="adTel" placeholder="Telefone / WhatsApp" autocomplete="off">
-<input id="adProvincia" placeholder="Província" autocomplete="off">
-<input id="adCidade" placeholder="Cidade" autocomplete="off">
-</div>
-<input id="adServicos" placeholder="Serviços ex: Acompanhante, Massagem" autocomplete="off">
-<textarea id="adDescricao" placeholder="Descrição da modelo"></textarea>
-<label>Várias fotos: a 1ª foto será a foto principal</label><input id="adFotos" type="file" accept="image/*" multiple>
-<label>🎥 Vídeo do computador / telemóvel (sem link):</label><input id="adVideoFile" type="file" accept="video/*">
-<input id="adVideo" placeholder="Ou link do vídeo YouTube, opcional" autocomplete="off">
-<button class="btn" onclick="adicionarModelo()">Adicionar ao catálogo</button>
-<p id="adMsg"></p>
-</div>
-<h3>👥 3. Pedidos dos clientes - em baixo</h3><div id="pedidos"></div>
-<h3>💃 4. Cadastros das modelos - em baixo</h3><div id="cadastros"></div>
-</div>
-</section>
-<footer><p><b>Boas e Limpas</b> • Só para maiores de 18 anos</p></footer>
+Use o código com cuidado.
+👁️
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
+Entrar
+
+
+📸 1. Catálogo no Admin - em cima
+
+
+
+
+➕ 2. Registar nova garota - no meio
+
+
+FemininoMasculino
+
+
+
+
+
+
+Várias fotos: a 1ª foto será a foto principal
+🎥 Vídeo do computador / telemóvel (sem link):
+Adicionar ao catálogo
+👥 3. Pedidos dos clientes - em baixo
+💃 4. Cadastros das modelos - em baixo
+
+Boas e Limpas • Só para maiores de 18 anos
+const WHATSAPP_ADMIN = "258857310272";
 function abrir(id){
-  document.querySelectorAll('.pagina').forEach(s=>s.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo(0,0);
+document.querySelectorAll('.pagina').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
 }
 function irCatalogo(){
-  abrir('catalogo');
-  if(localStorage.acesso){
-    verificarValidade(localStorage.acesso);
-  }
+abrir('catalogo');
+if(localStorage.acesso){
+verificarValidade(localStorage.acesso);
+}
 }
 function verSenha(){
-  if(aPass.type==='password'){
-    aPass.type='text';
-  }else{
-    aPass.type='password';
-  }
+if(aPass.type==='password'){
+aPass.type='text';
+}else{
+aPass.type='password';
+}
+}
+function ampliarFoto(src){
+fotoZoomImg.src = src;
+fotoZoomBox.classList.remove('hidden');
 }
 firebase.initializeApp({
 apiKey:"AIzaSyA_ic-jS88SVfewo-1Nc3KD3HqtzgRbusg",
-authDomain:"agencia-boas-e-limpas.firebaseapp.com",
+authDomain:"firebaseapp.com",
 projectId:"agencia-boas-e-limpas",
 storageBucket:"agencia-boas-e-limpas.firebasestorage.app",
 messagingSenderId:"826424489077",
@@ -203,12 +209,12 @@ const img=new Image();
 img.onload=function(){
 const c=document.createElement('canvas');
 const e=Math.min(1,700/img.width);
-c.width=img.width*e;c.height=img.height*e;
+c.width=img.widthe;c.height=img.heighte;
 const x=c.getContext('2d');
 x.drawImage(img,0,0,c.width,c.height);
 if(proteger){
 x.save();x.beginPath();
-x.ellipse(c.width/2,c.height*0.22,c.width*0.20,c.height*0.16,0,0,7);
+x.ellipse(c.width/2,c.height0.22,c.width0.20,c.height0.16,0,0,7);
 x.clip();x.filter='blur(25px)';
 x.drawImage(img,0,0,c.width,c.height);
 x.restore();
@@ -234,16 +240,20 @@ r.readAsDataURL(file);
 }
 function videoHTML(url){
 if(!url) return '';
-if(url.startsWith('data:video')) return '<video controls src="'+url+'"></video>';
+if(url.startsWith('data:video')) return '';
 let id='';
-if(url.includes('youtube.com/watch')) id=new URL(url).searchParams.get('v');
+if(url.includes('youtube.com')) id=new URL(url).searchParams.get('v');
 if(url.includes('youtu.be/')) id=url.split('youtu.be/')[1].split('?')[0];
-if(id) return '<iframe src="https://www.youtube.com/embed/'+id+'" allowfullscreen></iframe>';
-return '<video controls src="'+url+'"></video>';
+if(id) return '';
+return '';
 }
-function fotosHTML(m){
+function fotosHTML(m, mini){
 const fotos=m.fotos||(m.foto?[m.foto]:[]);
-return fotos.map(f=>'<img src="'+f+'">').join('')+videoHTML(m.video);
+if(mini){
+let galeria = '' + fotos.map(f=>'').join('') + '';
+return galeria + videoHTML(m.video);
+}
+return fotos.map(f=>'').join('')+videoHTML(m.video);
 }
 async function pedirAcesso(){
 try{
@@ -261,7 +271,7 @@ const v=d.data();
 if(v.estado!=='aprovado') return false;
 let diasPassados=0;
 if(v.dataAprovacao){
-diasPassados=Math.floor((Date.now()-v.dataAprovacao)/(1000*60*60*24));
+diasPassados=Math.floor((Date.now()-v.dataAprovacao)/(1000606024));
 }
 if(diasPassados>=30){
 await db.collection('pedidos').doc(tel).update({estado:'expirado'});
@@ -313,27 +323,31 @@ if(g!=='todos' && m.genero!==g) return;
 let texto=((m.nome||'')+' '+(m.cidade||'')+' '+(m.provincia||'')+' '+(m.servicos||'')).toLowerCase();
 if(buscaAtual && !texto.includes(buscaAtual)) return;
 let fotoPrincipal=(m.fotos&&m.fotos[0])||m.foto||'';
-html+='<div class="card" onclick="abrirModelo(\''+m.id+'\')" style="cursor:pointer">'
-+'<img src="'+fotoPrincipal+'">'
-+'<b>'+m.nome+'</b><br>'+m.idade+' anos • '+(m.cidade||'')+'<br>'
-+'<button class="btn">Ver perfil</button></div>';
+html+=''
++''
++''+m.nome+'
+'+m.idade+' anos • '+(m.cidade||'')+'
+'
++'Ver perfil';
 });
-lista.innerHTML=html||'<p>Nenhuma modelo encontrada.</p>';
+lista.innerHTML=html||'Nenhuma modelo encontrada.';
 }
 function abrirModelo(id){
 let m=modelos.find(x=>x.id===id);
 if(!m) return;
 abrir('detalhe');
 let msg=encodeURIComponent('Olá! Quero falar sobre a '+m.nome+' do catálogo Boas e Limpas.');
-detalheModelo.innerHTML='<div class="card">'
-+'<h3>'+m.nome+'</h3>'
-+'<p><b>Idade:</b> '+m.idade+'</p>'
-+'<p><b>Província / Cidade:</b> '+(m.provincia||'')+' - '+(m.cidade||'')+'</p>'
-+'<p><b>Serviços:</b> '+(m.servicos||'Não informado')+'</p>'
-+'<p><b>Descrição:</b><br>'+(m.descricao||'')+'</p>'
-+'<a class="btnWa" href="https://wa.me/258857310272?text='+msg+'" target="_blank">💬 Falar no WhatsApp sobre ela</a>'
-+fotosHTML(m)
-+'</div>';
+detalheModelo.innerHTML=''
++''+m.nome+''
++'Idade: '+m.idade+''
++'Província / Cidade: '+(m.provincia||'')+' - '+(m.cidade||'')+''
++'Serviços: '+(m.servicos||'Não informado')+''
++'Descrição:
+'+(m.descricao||'')+''
++'💬 Falar no WhatsApp sobre ela'
++'📸 Toca numa foto para ampliar:'
++fotosHTML(m, true)
++'';
 }
 async function cadastrarModelo(){
 if(+mIdade.value<18){mMsg.textContent='Só maiores de 18 anos.';return;}
@@ -373,14 +387,21 @@ let html='';
 s.forEach(d=>{
 const m=d.data();
 let fotoPrincipal=(m.fotos&&m.fotos[0])||'';
-html+='<div class="card"><img src="'+fotoPrincipal+'">'
-+'<b>'+m.nome+'</b><br>'+m.idade+' anos<br>'
-+(m.provincia||'')+' - '+(m.cidade||'')+'<br>'
-+'<b>Serviços:</b> '+(m.servicos||'')+'<br>'
+html+=''
++''+m.nome+'
+'+m.idade+' anos
+'
++(m.provincia||'')+' - '+(m.cidade||'')+'
+'
++'Serviços: '+(m.servicos||'')+'
+'
 +(m.descricao||'')
-+'<br><button class="btn" onclick="editarModelo(\''+d.id+'\')">Editar</button>'
-+'<br><button class="btn" onclick="trocarFotos(\''+d.id+'\')">📸 Trocar Fotos</button>'
-+'<br><button class="btn" onclick="apagarModelo(\''+d.id+'\')">Apagar</button></div>';
++'
+Editar'
++'
+📸 Trocar Fotos'
++'
+Apagar';
 });
 listaAdmin.innerHTML=html||'Sem modelos no catálogo';
 }
@@ -428,26 +449,35 @@ p.forEach(d=>{
 const v=d.data();
 let infoDias='';
 if(v.dataAprovacao){
-let dias=Math.floor((Date.now()-v.dataAprovacao)/(1000*60*60*24));
-infoDias='<br>⏳ Dias usados: '+dias+' / 30';
+let dias=Math.floor((Date.now()-v.dataAprovacao)/(10006060*24));
+infoDias='
+⏳ Dias usados: '+dias+' / 30';
 }
 let botoes='';
 if(v.estado==='aprovado'){
-botoes='<br><b style="color:green">✅ APROVADO</b><br><button class="btn" style="background:#888" onclick="removerAcesso(\''+d.id+'\')">🚫 Remover acesso</button>';
+botoes='
+✅ APROVADO
+🚫 Remover acesso';
 }else if(v.estado==='expirado'){
-botoes='<br><b style="color:red">⏳ EXPIRADO</b><br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar outra vez</button>';
+botoes='
+⏳ EXPIRADO
+Aprovar outra vez';
 }else{
-botoes='<br><button class="btn" onclick="aprovarPedido(\''+d.id+'\')">Aprovar entrada</button>';
+botoes='
+Aprovar entrada';
 }
-botoes+='<br><button class="btn" style="background:#999" onclick="apagarPedido(\''+d.id+'\')">🗑️ Apagar pedido</button>';
-html+='<div class="card"><img src="'+v.foto+'">Comprovativo de: '+v.nome+' - '+v.tel+'<br>Estado: '+v.estado+infoDias+botoes+'</div>';
+botoes+='
+🗑️ Apagar pedido';
+html+='Comprovativo de: '+v.nome+' - '+v.tel+'
+Estado: '+v.estado+infoDias+botoes+'';
 });
 pedidos.innerHTML=html||'Sem pedidos';
 const c=await db.collection('cadastros').get();
 html='';
 c.forEach(d=>{
 const v=d.data();
-html+='<div class="card">'+fotosHTML(v)+v.nome+' - '+v.genero+' - '+v.tel+'<br><button class="btn" onclick="aprovarModelo(\''+d.id+'\')">Aprovar e pôr no catálogo</button></div>';
+html+=''+fotosHTML(v, false)+v.nome+' - '+v.genero+' - '+v.tel+'
+Aprovar e pôr no catálogo';
 });
 cadastros.innerHTML=html||'Sem cadastros';
 }
@@ -472,6 +502,9 @@ await db.collection('cadastros').doc(id).delete();
 carregarAdmin();
 }
 if(localStorage.acesso) verificarValidade(localStorage.acesso);
-</script>
-</body>
-</html>
+
+
+
+<FollowUp>
+Se precisar de ajuda para **substituir este ficheiro no seu alojamento** ou quiser ajustar mais algum detalhe visual, é só dizer!
+</FollowUp>
